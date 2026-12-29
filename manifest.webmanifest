@@ -1,0 +1,37 @@
+{
+ "id": "/Tekong-Simulator/",
+ "name": "Tekong Simulator",
+ "short_name": "Tekong",
+ "description": "Build a training camp on Pulau Tekong, from one jetty in 1967 to a finished island in 2035. A fan-made management game in 3D, with its own camp band.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#0f1511",
+ "theme_color": "#0f1511",
+ "categories": [
+  "games",
+  "simulation"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

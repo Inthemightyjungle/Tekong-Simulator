@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tekong Simulator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1511">
+<meta name="description" content="Build a training camp on Pulau Tekong, from one jetty in 1967 to a finished island in 2035. A fan-made management game in 3D, with its own camp band.">
+<link rel="canonical" href="https://inthemightyjungle.github.io/Tekong-Simulator/">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tekong"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website"><meta property="og:title" content="Tekong Simulator"><meta property="og:description" content="Build a training camp on Pulau Tekong, from one jetty in 1967 to a finished island in 2035. A fan-made management game in 3D, with its own camp band."><meta property="og:url" content="https://inthemightyjungle.github.io/Tekong-Simulator/"><meta property="og:image" content="https://inthemightyjungle.github.io/Tekong-Simulator/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Passion+One:wght@400;700&family=Saira+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/all.css?v=94">
+
+
+
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="Your school on Pulau Tekong, seen from above"></canvas>
+<div id="labels"></div>
+<div id="floats" aria-hidden="true"></div>
+<div id="pop" hidden></div>
+<div id="hud" hidden>
+  <div id="hTop">
+    <button id="hDate" class="plate" data-a="daycard" aria-label="Date and the day's routine"><b id="hDay">1</b><span id="hMon">Jul 1967</span><span id="hSub"></span><em id="hPh"></em><i class="db"><i id="hDayb"></i></i></button>
+    <div id="hRight">
+      <div class="mw"><button id="hMoney" class="plate" data-a="money" aria-label="Money, supplies and pay day"><i data-i="coin"></i><b id="hCash">0</b><span id="hNext"></span></button><div id="hPay" hidden aria-live="polite"></div></div>
+      <button id="bMenu" class="rb" data-a="menu" aria-label="Menu" data-i="gear"></button>
+    </div>
+  </div>
+  <div id="left"><button id="hFer" class="plate" data-a="ferry" hidden></button><div id="hMis" class="plate"></div><button id="hNeed" class="plate" data-a="needs" hidden></button><div id="hAsk" class="plate" hidden></div></div>
+  <div id="hCls"></div>
+  <button id="eve" class="plate" data-a="news1" hidden></button>
+  <div id="side"><button id="bSave" class="rb s" data-a="saves" aria-label="Save or load" data-i="save"></button><button id="bWide" class="rb s" data-a="wide" aria-label="Whole island" data-i="map"></button><button id="bTurn" class="rb s" data-a="turn" aria-label="Turn the view" data-i="rotate"></button><button id="bFree" class="rb s" data-a="free" aria-label="Free camera" data-i="camera"></button></div>
+  <div id="bar">
+    <div id="toasts" aria-live="polite"></div>
+    <div id="card" hidden></div>
+    <div id="guide" hidden aria-live="polite"></div>
+    <div id="lesson" class="plate" hidden aria-live="polite"></div>
+    <div id="fcard" class="plate" hidden></div>
+    <div id="spd" class="plate" hidden></div>
+    <nav id="dock" class="plate" aria-label="Commands">
+      <button id="bHq" data-a="hq" data-i="hq"><span>HQ</span><i class="dot" hidden></i></button>
+      <button id="bCoy" data-a="coy" data-i="flag"><span>Company</span><i class="dot" hidden></i></button>
+      <button id="bBuild" data-a="build" data-i="build"><span>Build</span></button>
+      <button id="bRoad" data-a="roadq" data-i="road"><span>Road</span></button>
+      <button id="bPeople" data-a="people" data-i="sgt"><span>People</span><i class="dot" hidden></i></button>
+      <button id="bSpeed" data-a="speed"></button>
+    </nav>
+  </div>
+</div>
+<div id="placebar" hidden></div>
+<section id="sheet" aria-label="Details" hidden></section>
+<div id="cine" hidden></div>
+<div id="veil" aria-hidden="true"></div>
+<div id="skip" data-a="skipx" hidden aria-live="polite"></div>
+<div id="talk" hidden aria-live="polite"></div>
+<div id="inc" hidden></div>
+<div id="game" hidden></div>
+<div id="modal" hidden></div>
+<div id="title" hidden></div>
+<div id="hand" hidden aria-hidden="true"></div>
+<div id="load"><b>Tekong<br>Simulator</b><span><i></i></span></div>
+
+<script src="js/util.js?v=94"></script>
+<script src="js/geo.js?v=94"></script>
+<script src="js/world.js?v=94"></script>
+<script src="js/gl.js?v=94"></script>
+<script src="js/flora.js?v=94"></script>
+<script src="js/props.js?v=94"></script>
+<script src="js/buildings.js?v=94"></script>
+<script src="js/pxdata.js?v=94"></script><script src="js/pxdata9.js?v=94"></script><script src="js/pxdata92.js?v=94"></script>
+<script src="js/px.js?v=94"></script>
+<script src="js/tmdata.js?v=94"></script>
+<script src="js/tm.js?v=94"></script>
+<script src="js/scene.js?v=94"></script>
+<script src="js/cache5.js?v=94"></script>
+<script src="js/pix8.js?v=94"></script>
+<script src="js/extras.js?v=94"></script>
+<script src="js/arch.js?v=94"></script>
+<script src="js/furn.js?v=94"></script>
+<script src="js/icons.js?v=94"></script>
+<script src="js/era9.js?v=94"></script><script src="js/data5.js?v=94"></script><script src="js/faces6.js?v=94"></script><script src="js/data6.js?v=94"></script>
+<script src="js/core5.js?v=94"></script><script src="js/rules6.js?v=94"></script><script src="js/rules7.js?v=94"></script><script src="js/rules8.js?v=94"></script><script src="js/rules9.js?v=94"></script><script src="js/career9.js?v=94"></script>
+<script src="js/models4.js?v=94"></script>
+<script src="js/models5.js?v=94"></script><script src="js/arch6.js?v=94"></script><script src="js/rooms6.js?v=94"></script><script src="js/houses6.js?v=94"></script><script src="js/grounds6.js?v=94"></script><script src="js/hq6.js?v=94"></script><script src="js/houses7.js?v=94"></script><script src="js/icons6.js?v=94"></script>
+<script src="js/content.js?v=94"></script>
+<script src="js/audio.js?v=94"></script>
+<script src="js/life5.js?v=94"></script>
+<script src="js/view5.js?v=94"></script>
+<script src="js/life6.js?v=94"></script><script src="js/ranks9.js?v=94"></script>
+<script src="js/ui5.js?v=94"></script><script src="js/hud5.js?v=94"></script>
+<script src="js/sheets5.js?v=94"></script><script src="js/office5.js?v=94"></script><script src="js/acts5.js?v=94"></script><script src="js/people9.js?v=94"></script>
+<script src="js/ui6.js?v=94"></script><script src="js/road7.js?v=94"></script><script src="js/cal7.js?v=94"></script><script src="js/ui8.js?v=94"></script><script src="js/look8.js?v=94"></script><script src="js/grounds8.js?v=94"></script>
+<script src="js/games4.js?v=94"></script>
+<script src="js/games6.js?v=94"></script><script src="js/games8.js?v=94"></script>
+<script src="js/office8.js?v=94"></script>
+<script src="js/room8.js?v=94"></script>
+<script src="js/shows5.js?v=94"></script>
+<script src="js/story5.js?v=94"></script>
+<script src="js/incid5.js?v=94"></script>
+<script src="js/data7.js?v=94"></script>
+<script src="js/event7.js?v=94"></script><script src="js/events6.js?v=94"></script><script src="js/paper7.js?v=94"></script>
+<script src="js/ippt6.js?v=94"></script><script src="js/people8.js?v=94"></script><script src="js/event8.js?v=94"></script><script src="js/sites8.js?v=94"></script><script src="js/story8.js?v=94"></script><script src="js/roads8.js?v=94"></script>
+<script src="js/cat8.js?v=94"></script>
+<script src="js/batch8.js?v=94"></script>
+<script src="js/plans8.js?v=94"></script>
+<script src="js/inside8.js?v=94"></script><script src="js/hq92.js?v=94"></script><script src="js/camp81.js?v=94"></script><script src="js/press81.js?v=94"></script><script src="js/builds9.js?v=94"></script><script src="js/kit91.js?v=94"></script><script src="js/util92.js?v=94"></script><script src="js/shapes91.js?v=94"></script><script src="js/town91.js?v=94"></script><script src="js/link91.js?v=94"></script><script src="js/green91.js?v=94"></script><script src="js/garden91.js?v=94"></script><script src="js/park91.js?v=94"></script><script src="js/gdata91.js?v=94"></script><script src="js/items9.js?v=94"></script><script src="js/camp9.js?v=94"></script><script src="js/tree9.js?v=94"></script><script src="js/best9.js?v=94"></script><script src="js/range9.js?v=94"></script>
+<script src="js/tour8.js?v=94"></script>
+<script src="js/mus8.js?v=94"></script><script src="js/band9.js?v=94"></script>
+<script src="js/lib94.js?v=94"></script>
+<script src="js/pulse6.js?v=94"></script>
+<script src="js/cloud4.js?v=94"></script>
+<script src="js/named9.js?v=94"></script><script src="js/ui9.js?v=94"></script><script src="js/time9.js?v=94"></script><script src="js/ui91.js?v=94"></script><script src="js/rank92.js?v=94"></script><script src="js/units92.js?v=94"></script><script src="js/gen92.js?v=94"></script>
+<script src="js/lawn92.js?v=94"></script>
+<script src="js/big92.js?v=94"></script><script src="js/inc92.js?v=94"></script>
+<script src="js/vis92.js?v=94"></script><script src="js/kamp93.js?v=94"></script>
+<script src="js/nav94.js?v=94"></script><script src="js/main5.js?v=94"></script>
+</body>
+</html>

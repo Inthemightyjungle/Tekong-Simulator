@@ -1,0 +1,43 @@
+'use strict';
+/* ---------- Version 6: the fitness test as an event, with all its numbers; the big days of a platoon; the island album ---------- */
+const PTS = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90];
+const ST6I = { 'Sit-ups': 'dumbbell', 'Push-ups': 'dumbbell', 'Standing jump': 'up', 'Sit and reach': 'point', 'Pull-ups': 'up', 'Shuttle run': 'shoe', '2.4 km run': 'stopwatch' };
+const Ippt = {
+  v: v => v, fmt: (s, v) => s.u === 'min' ? mmss(v) : s.u === 's' ? v.toFixed(1) + ' s' : s.u === 'cm' ? Math.round(v) + ' cm' : String(Math.round(v)), low: s => s.u === 'min' || s.u === 's',
+  /* how many reached how many points: bars from red to gold, the last test as a line */
+  dist(h, was) {
+    const W_ = 420, H = 168, x0 = 30, y0 = 132, w = (W_ - x0 - 6) / 10, mx = Math.max(4, ...h, ...(was || [])), y = v => y0 - v / mx * 108, col = i => { const m = i * 10 + 6; return m >= GOLD ? '#d39a1e' : m >= SILVER ? '#8f9aa0' : m >= PASS ? '#5e9a48' : '#c2553a'; }; let s = ''; for (let k = 0; k <= 2; k++) { const v = mx * k / 2; s += `<line x1="${x0}" x2="${W_ - 4}" y1="${y(v)}" y2="${y(v)}" stroke="#d9c99c" stroke-width="1.5"/><text x="${x0 - 6}" y="${y(v) + 5}" text-anchor="end">${Math.round(v)}</text>`; }
+    h.forEach((v, i) => { const X = x0 + i * w + 2, Y = y(v); s += `<g data-tip="x:${PTS[i]} to ${PTS[i] + 9} points: ${plural(v, 'recruit')}${was ? `, last time ${was[i]}` : ''}"><rect x="${X}" y="18" width="${w - 4}" height="${y0 - 18}" fill="transparent"/>${v ? `<path d="M${X} ${y0}V${Y + 4}q0-4 4-4h${w - 12}q4 0 4 4V${y0}z" fill="${col(i)}"/>` : ''}${v ? `<text x="${X + w / 2 - 2}" y="${Y - 5}" text-anchor="middle" class="n">${v}</text>` : ''}</g><text x="${X + w / 2 - 2}" y="${y0 + 17}" text-anchor="middle">${PTS[i]}</text>`; });
+    if (was) s += `<polyline points="${was.map((v, i) => `${x0 + i * w + w / 2},${y(v)}`).join(' ')}" fill="none" stroke="#3b3a2e" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/>`; return `<svg class="cv6" viewBox="0 0 ${W_} ${H}">${s}<text x="${(W_ + x0) / 2}" y="${H - 3}" text-anchor="middle">Points</text></svg>`;
+  },
+  mini(h) { const mx = Math.max(1, ...h); return `<svg class="mn6" viewBox="0 0 80 26">${h.map((v, i) => `<rect x="${i * 8 + .8}" y="${26 - Math.max(v ? 2 : .8, v / mx * 25)}" width="6.4" height="${Math.max(v ? 2 : .8, v / mx * 25)}" rx="1.4" fill="${v ? '#e08a2a' : '#d9c99c'}"/>`).join('')}</svg>`; },
+  html(q, k) {
+    const L = q.ippt, r = L[k], p0 = k > 0 ? L[k - 1] : null, n = r.h.reduce((a, b) => a + b, 0) || 1, ok6 = Math.round(r.p / 100 * n), fail = n - ok6, gold = r.gold, sil = r.sil, pas = Math.max(0, ok6 - gold - sil), dl = (a, b, low) => b === undefined || b === null ? '' : (() => { const d = low ? b - a : a - b; return Math.abs(d) < .05 ? '<em>=</em>' : `<em class="${d > 0 ? 'gd1' : 'bd1'}">${d > 0 ? '+' : '−'}${Math.abs(a - b) >= 10 ? Math.round(Math.abs(a - b)) : Math.abs(a - b).toFixed(1)}</em>`; })(), top = Array.from({ length: q.n }, (_, i) => [i, q.T[i * TK + F_.tf]]).sort((a, b) => b[1] - a[1]).slice(0, 3), all = (S.ippt || []).slice(-16), seg_ = [[gold, 'Gold', '#d39a1e'], [sil, 'Silver', '#8f9aa0'], [pas, 'Pass', '#5e9a48'], [fail, 'Not yet', '#c2553a']];
+    return `<div class="ip6"><div class="iph">${pic('stopwatch')}<div><h2>Fitness test</h2><b>${esc(clsName(q))}, ${dstr(r.d, 1)}</b></div></div>
+    <div class="ipk"><div><b>${r.avg.toFixed(0)}</b><span>average points</span>${p0 ? dl(r.avg, p0.avg) : ''}</div><div><b>${r.p}%</b><span>passed</span>${p0 ? dl(r.p, p0.p) : ''}</div><div><b>${gold}</b><span>gold</span></div><div><b>${sil}</b><span>silver</span></div></div>
+    <div class="sb6">${seg_.filter(e => e[0]).map(e => `<i style="flex:${e[0]};background:${e[2]}" data-tip="x:${e[1]}: ${e[0]} of ${n}">${e[0] / n > .07 ? e[0] : ''}</i>`).join('')}</div><div class="lg">${seg_.map(e => `<span><i style="background:${e[2]}"></i>${e[1]}</span>`).join('')}</div>
+    <h3>Who got how many points</h3>${this.dist(r.h, p0 && p0.h)}${p0 ? '<div class="lg"><span><i class="ds6"></i>The first test</span></div>' : ''}
+    <h3>Station by station</h3>${r.st.map((s, i) => { const w = who(q, s.bi); return `<div class="stn6">${pic(ST6I[s.n] || 'dumbbell')}<div><b>${s.n}</b><small>average</small></div><strong>${this.fmt(s, s.avg)}</strong>${p0 && p0.st[i] ? dl(s.avg, p0.st[i].avg === undefined ? p0.st[i] : p0.st[i].avg, this.low(s)) : '<em></em>'}${this.mini(s.h)}<button data-a="recx" data-v="${q.id}:${s.bi}">${Pics.face(w.face)}<span><b>${this.fmt(s, s.best)}</b><small>${esc(callN(w.nm))}</small></span></button></div>`; }).join('')}
+    <h3>The best three</h3><div class="pod6">${top.map(([i, v], k2) => { const w = who(q, i); return `<button data-a="recx" data-v="${q.id}:${i}" class="p${k2 + 1}">${Pics.face(w.face, '', 'happy')}<b>${esc(firstN(w.nm))}</b><span>${v.toFixed(0)} <small>points</small></span></button>`; }).join('')}</div>
+    ${all.length > 1 ? `<h3>All tests of the school <small>% passed</small></h3>${spark(all.map(e => e[2]), all.map(e => e[4]), 'var(--ok)', '%')}` : ''}<div class="r2"><button class="btn paper" data-a="ipphelp">${pic('info')}What helps</button><button class="btn sun" data-a="unmodal">${pic('check')}Good</button></div></div>`;
+  },
+  show(c, i) { const q = classOf(+c), L = q && q.ippt; if (!L || !L.length) return; const k = i === undefined || !L[+i] ? L.length - 1 : +i; UI.modal(this.html(q, k), 'wide6'); Sfx.play('star'); },
+  /* the test itself: tell when it starts, open the sheet when it is over */
+  q: null
+};
+A.recx = v => { UI.unmodal(); A.rec(v); }; A.ipphelp = () => { UI.unmodal(); A.whyh ? A.whyh('fit') : UI.open('hq', S.blds[0].id, 'test'); };
+on('test', (q, r) => { if (r.k === 'fit' && Main.mode === 'play' && !S.demo) Ippt.q = { c: q.id, t: 1.5 }; });
+on('phase', k => { if (k !== 'a1' || Main.mode !== 'play' || S.demo) return; for (const q of trainQ()) if (planFor(q).test === 'fit') { UI.toast('stopwatch', `Fitness test today: ${clsName(q)}`, 'good', 5200); note('stopwatch', `Fitness test: ${clsName(q)}`); } });
+
+/* ---------- the big days: a strip of badges for one platoon, and how each is done ---------- */
+function bigDays(q) {
+  if (!q || q.st === 'sail') return ''; const L = msList(q), e = e6(), sel = UI.tab.big; return `<h3>Big days <small>tap one</small></h3><div class="bd6" data-sx>${L.map(({ m, d, ok }) => { const s = q.ms && q.ms[m.id], dn = d < S.day || s !== undefined, td = d === S.day, g = s === undefined ? '' : s >= 70 ? 'g3' : s >= 50 ? 'g2' : 'g1'; return `<button class="${dn ? 'dn' : ''} ${td ? 'td' : ''} ${ok ? '' : 'no'} ${sel === m.id ? 'sel' : ''} ${g}" data-a="bigd" data-v="${m.id}"><span>${pic(m.ic)}${dn && ok ? `<i>${pic('check')}</i>` : ''}</span><b>${m.n}</b><small>${ok ? td ? 'today' : dn ? s !== undefined ? s + ' points' : 'done' : dstr(d) : `needs ${BLD[m.need[0]].n.toLowerCase()}`}</small></button>`; }).join('')}</div>${sel ? (() => { const m = MS6.find(a => a.id === sel), w = Ms6.way(m); return `<div class="bw6">${m.say ? `<p>${esc(m.say)}</p>` : `<p>${m.id === 'pop' ? 'Caps in the air, and a unit for everybody.' : m.id === 'oath' ? 'The General speaks. They raise the right hand.' : 'Their own numbers, their sergeant and the place decide.'}</p>`}${m.op ? m.op.map((o, i) => `<button class="${i === w ? 'on' : ''}" data-a="bigw" data-v="${m.id}:${i}">${pic(i === w ? 'check' : m.ic)}<span><b>${esc(o[0])}</b><span class="fx">${fxH(o[1])}</span></span></button>`).join('') : ''}</div>`; })() : ''}`;
+}
+A.bigd = v => { UI.tab.big = UI.tab.big === v ? '' : v; Sfx.play('tap'); UI.draw(true); }; A.bigw = v => { const [k, i] = v.split(':'); e6().msw[k] = +i; e6().seen[k] = 1; Sfx.play('tick'); UI.draw(true); };
+{ const P0 = coyPlan; coyPlan = function (c, q, p) { return bigDays(q) + P0(c, q, p); }; }
+
+/* ---------- the island album ---------- */
+function hqAlbum() { const e = e6(), n = Object.keys(e.got).length, W_ = { j: 'jungle', b: 'beach', s: 'sea' }; return `<div class="part ${n >= FND6.length ? 'ok' : ''}">${pic('compass')}<span><b>${n} of ${FND6.length} found</b>${barS(n / FND6.length * 100, 'var(--brass)')}<small>Things lie in the jungle, on the beach and in the sea. Look for the eye. A prize for every six new ones</small></span></div><div class="alb6">${FND6.map(f => { const g = e.got[f[0]]; return `<div class="${g ? 'g' : ''}" ${g ? `data-tip="x:${esc(f[3])}"` : ''}>${fndP(f[0])}<b>${g ? esc(f[1]) : '?'}</b><small>${g ? (g > 1 ? g + ' times' : '') : W_[f[2]]}</small></div>`; }).join('')}</div>`; }
+
+/* the ceremonial square in front of the biggest headquarters */
+const hqSquare = () => { const h = hq(); if (!h || (h.E || 0) < 3) return null; const p = toWorld(h, 0, 6.4); return { ...h, t: 'hqsq', cx: p[0], cz: p[1], sqh: 1 }; };

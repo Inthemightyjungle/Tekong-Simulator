@@ -1,0 +1,118 @@
+'use strict';
+/* ---------- Version 9.2: important visitors are people ----------
+   Every guest has a name, a painted portrait with three faces and a figure of his own. In other years somebody else has the post.
+   Nadia tells it a month before, you see what they look at and which places they want to see, and the date stands in the calendar. ---------- */
+const VMET = { chief1: [444, 620], chief3: [452, 620], pres1: [374, 620], pres2: [428, 620], for1: [496, 620], for2: [444, 620], sch1: [418, 620], sch2: [640, 620], old1: [486, 594], old2: [516, 598], tv1: [486, 602], tv2: [554, 596], king: [422, 620], queen: [354, 620], elin: [370, 598], tomas: [424, 600], nd1: [414, 600], nd2: [506, 598], saf1: [432, 620], saf2: [408, 620], pop1: [504, 620], pop2: [660, 620], min2: [436, 620], astro: [586, 620], chief2: [566, 620], green: [478, 620] },
+  VAV = 'chief1,chief3,pres1,pres2,for1,for2,sch1,sch2,old1,old2,tv1,tv2,king,queen,elin,tomas,nd1,nd2,saf1,saf2,pop1,pop2,min2,astro,chief2,green'.split(',');
+/* name, post, the first words, and the last ones: delighted, content, not content */
+const VP92 = {
+  chief1: ['General Seah', 'Chief of the Army', 'I brought my shoes, General. I run the last kilometre with them.', ['Nobody overtook me. Three of them tried. Very good.', 'They run well. They could get up earlier.', 'I was alone at the finish, General. It should not be like that.']],
+  chief2: ['General Pillai', 'Chief of the Army', 'No speeches, General. Where is the running track?', ['I ran with them. I am wet and happy.', 'Good legs. Now the heads.', 'They walked, General. I saw it.']],
+  chief3: ['General Harith', 'Chief of the Army', 'Eleven thousand steps already, General. Let us make it twenty.', ['My watch says: the best training day of the year.', 'Solid. I would like to see your plan for the next batch.', 'My watch says that I rested today. That was not the plan.']],
+  pres1: ['President Soh', 'Head of state', 'Good morning, General. I would like to see how they live.', ['I wrote down eleven names. I will not forget them.', 'They were very polite. A little too polite.', 'They are tired, General. One does not need glasses for that.']],
+  pres2: ['President Rodrigues', 'Head of state', 'Please, no red carpet. I like to walk on grass.', ['Tonight I tell the whole country about this.', 'Thank you. I enjoyed the tea.', 'I came to be proud, General. I will come again. Then, perhaps.']],
+  for1: ['General Lindqvist', 'From an island in the north', 'My island is small, General. Yours too. We should talk.', ['The notebook is full. May I send you my sergeants?', 'I have four pages. Two are about the soup.', 'I sharpened my pencil for nothing.']],
+  for2: ['General Marchetti', 'From an island in the south', 'We have wind and goats. You have heat and order. Show me.', ['I will copy everything. Everything.', 'Some of it I will copy.', 'My goats march better, General. Do not tell the others.']],
+  sch1: ['Miss Fernandez', 'Primary school teacher', 'Forty children, General. Would you count them with me?', ['Half of them want to stay. The other half asked about the food.', 'They liked the lorry. It did not move, but they liked it.', 'They were bored, General. That is new.']],
+  sch2: ['Mr Zul', 'Primary school teacher', 'Everybody follows the flag! That is for you too, General.', ['They put their phones away. By themselves!', 'A nice day. Only two are missing. No, one.', 'The best part was the ferry, they say.']],
+  old1: ['Mr Rajan', 'Class of 1967', 'We slept over there, General. Forty men and one fan.', ['It is better than in our time. I say that only once.', 'The beds are softer. The rice is the same.', 'We had less, General. But we had it in order.']],
+  old2: ['Uncle Beng', 'Class of 1967', 'Sixty-seven. The first batch. I still have the cap, you see?', ['Good boys. I showed them how we tied our boots.', 'They helped me up the stairs. I did not need help. But good.', 'Nobody knew what year we came. Nobody.']],
+  tv1: ['Serene Chia', 'The evening news', 'We are on the air at seven, General. Please do not look into the camera.', ['My editor cried. In a good way.', 'We can use two minutes of it.', 'We will show the weather instead.']],
+  tv2: ['Farhan Aziz', 'He films with his telephone', 'We are live, General. Nine thousand people say hello.', ['Two million by lunch time. Somebody made a song of it.', 'A few nice comments. Many are about your cap.', 'I switched it off after four minutes. For you, General.']],
+  king: ['King Aurel', 'King of a far island', 'At home I must wave all day. May I just look, General?', ['I danced with a corporal in the cookhouse. It was lovely.', 'My husband liked the boats. I liked the tea.', 'We have seen many gates, General. This one squeaks.']],
+  queen: ['Queen Livia', 'Queen of a far island', '', []],
+  elin: ['Queen Elin', 'Queen of a far island', 'My father told me about this island. He said: ask for the soup.', ['We stay for supper. Elin has decided it.', 'A good morning. My shoes are full of sand.', 'We leave a little earlier. The wind, you know.']],
+  tomas: ['Prince Tomas', 'Her husband', '', []],
+  nd1: ['Madam Rohani', 'Member of Parliament', 'Happy National Day, General! Today everybody is my neighbour.', ['They sang. All of them. Even those who cannot sing.', 'Nice. Next year we bring more cake.', 'It was a long parade for a short song.']],
+  nd2: ['Mr Pereira', 'Director of the big show', 'Camera three is on the roof, General. Please do not ask how.', ['One take! One! I will marry your Sergeant Major.', 'We cut it together. You will like it.', 'I have seventeen seconds, General. Of a tree.']],
+  saf1: ['General Quah', 'Chief of Defence', 'Armed Forces Day. I want to hear the pledge. Loud.', ['They heard it on the other side of the water. Good.', 'Correct. Next year I want to believe it too.', 'They moved their lips, General.']],
+  saf2: ['Admiral Kavitha', 'Chief of Defence', 'I came by sea, General. Your recruits too, I hear.', ['I would take every one of them on board.', 'Steady. A little more wind, please.', 'We turn round early, General. The tide.']],
+  pop1: ['Rosita Lang', 'She sings on every radio', 'Where is the stage, darling? A crate will do.', ['They knew every word. I cried a little. Do not print that.', 'They clapped. In step.', 'Nobody danced, General. Nobody.']],
+  pop2: ['Jeevan', 'The voice of the year', 'I was a recruit here, General. Bunk four. Do they still snore?', ['Two encores. And I got a haircut.', 'A good crowd. A tired crowd.', 'They fell asleep in the slow one. I understand them.']],
+  min2: ['Minister Shanti', 'Ministry of Defence', 'I have read everything, General. Now I want to see it.', ['It is better than on paper. That is rare.', 'Good. I have nine small questions. By Friday.', 'We talk next week, General. In my office.']],
+  astro: ['Captain Lena Koh', 'She was in space', 'From up there your island is as big as my thumb, General.', ['I would take three of them with me. Not today. Soon.', 'Good. Up there nobody brings you tea.', 'Up there, that would have been the last mistake.']],
+  green: ['Doctor Yeo', 'Botanic Gardens', 'I count trees, General. And birds, when they let me.', ['A hornbill! On your square! I must sit down.', 'Some shade, some flowers. It begins.', 'I counted your trees. It did not take long.']]
+};
+for (const k in VP92) WHO['v_' + k] = { n: VP92[k][0], r: VP92[k][1], f: () => 'v_' + k, v92: k };
+/* the General in the camouflage of the nineties has the same figure as the one before him */
+PXD.sets['@chief2'] = PXD.sets['@chief1']; PXN.at.chief2 = PXN.at.chief1; PXN.c.chief2 = { ...PXN.c.chief1, skin: 0x9a633f, hair: 0x4d4845, g1: 0xe9e9ea }; for (const k of ['chief1', 'chief2', 'chief3']) UNI9.add(k);
+Object.assign(PXA, { '@chief1': ['ber', 0xc98f66], '@chief2': ['ber', 0x9a633f], '@chief3': ['ber', 0xb0744c], '@pres1': ['civf', 0xdcae8c], '@pres2': ['suit', 0xc08a62], '@for1': ['off', 0xe2b394], '@for2': ['civf', 0xe6bfa2], '@sch1': ['civf', 0xa86f49], '@sch2': ['civ0', 0xb57b52], '@old1': ['civ0', 0x7d4f34], '@old2': ['civ0', 0xdba986], '@tv1': ['civf', 0xe3b594], '@tv2': ['civ0', 0xc48c62], '@cam': ['civ0', 0x8a5a3c], '@king': ['suit', 0xe2b394], '@queen': ['civf', 0xeac3a6], '@elin': ['civf', 0xeec7ab], '@tomas': ['suit', 0xdfae8c], '@nd1': ['civf', 0xc08d66], '@nd2': ['civ0', 0xb98058], '@saf1': ['off', 0xd9a57d], '@saf2': ['civf', 0x9c6443], '@pop1': ['civf', 0xdba986], '@pop2': ['civ0', 0x8f5c3c], '@min2': ['civf', 0xa06a46], '@astro': ['civf', 0xe3b594], '@green': ['civf', 0xe0b08e], '@kidm': ['civ', 0xd6a078], '@kidf': ['civf', 0xb57f58] });
+/* children come in every colour */
+{ const R0 = Wear.row; Wear.row = function (k, skin, seed, y, o) { if (k !== '@kidm' && k !== '@kidf') return R0.call(this, k, skin, seed, y, o); const C = PXN.c[k.slice(1)], sk = (skin || C.skin) & 0xf8f8f8, key = `${k}.${sk}`, r = Px.rows.get(key); if (r !== undefined) return r; return Px.palette(key, () => ({ ...C, skin: sk, gear: [C.gear || C.bot, C.gear || C.bot, C.gear || C.bot, C.gear || C.bot] })); }; }
+
+/* ---- who comes in which year, and who comes with him: [last year, first guest, all of them] ---- */
+const A9 = (k, s = 0, h = 1) => ['@' + k, s, h], KIDS = [A9('kidm', 0xd6a078, .80), A9('kidf', 0xb57f58, .78), A9('kidm', 0x9a6442, .76), A9('kidf', 0xe3b594, .80), A9('kidm', 0xe0b08e, .74), A9('kidf', 0x8f5c3c, .77)];
+const VYR = {
+  min: [[1999, 'mdef', [['@mdef', 0], ['off', 0xa8744e], ['civf', 0xe6b892]]], [9999, 'min2', [A9('min2'), ['off', 0xa8744e], ['suit', 0xd9a47c]]]],
+  chief: [[1982, 'chief1', [A9('chief1'), ['ber', 0xa8744e], ['off', 0xd9a47c]]], [2007, 'chief2', [A9('chief2'), ['ber', 0xd9a47c], ['off', 0xd9a47c]]], [9999, 'chief3', [A9('chief3'), ['ber', 0xd9a47c], ['off', 0xa8744e]]]],
+  pres: [[1999, 'pres1', [A9('pres1'), ['off', 0xa8744e], ['suit', 0xd9a47c], ['civf', 0xc98a66]]], [9999, 'pres2', [A9('pres2'), ['off', 0xd9a47c], ['civf', 0xe6b892], ['suit', 0x8a5a3c]]]],
+  foreign: [[2001, 'for1', [A9('for1'), ['off', 0xe6c0a0], ['suit', 0xe6c0a0]]], [9999, 'for2', [A9('for2'), ['off', 0xe6c0a0], ['suit', 0xe6c0a0]]]],
+  school: [[1989, 'sch1', [A9('sch1'), ...KIDS]], [9999, 'sch2', [A9('sch2'), ...KIDS]]],
+  old: [[2005, 'old1', [A9('old1'), ['civ0', 0xa8744e], ['civ0', 0xd9a47c], ['civ0', 0x8a5a3c]]], [9999, 'old2', [A9('old2'), ['civ0', 0xa8744e], ['civ0', 0xd9a47c], ['civ0', 0x8a5a3c]]]],
+  press6: [[2004, 'tv1', [A9('tv1'), A9('cam'), ['civf', 0xe6b892]]], [9999, 'tv2', [A9('tv2'), A9('cam'), ['civf', 0xc98a66]]]],
+  king: [[2003, 'king', [A9('king'), A9('queen'), ['suit', 0xe6c0a0], ['off', 0xe6c0a0]], 'queen'], [9999, 'elin', [A9('elin'), A9('tomas'), ['suit', 0xe6c0a0], ['off', 0xe6c0a0]], 'tomas']],
+  nd: [[1999, 'nd1', [A9('nd1'), ['civf', 0xe6b892], ['civ0', 0xa8744e], ['civ0', 0xc08a62]]], [9999, 'nd2', [A9('nd2'), A9('cam'), ['civf', 0xe6b892], ['civ0', 0xc08a62]]]],
+  safday: [[2026, 'saf1', [A9('saf1'), ['off', 0xd9a47c], ['ber', 0xa8744e]]], [9999, 'saf2', [A9('saf2'), ['off', 0xd9a47c], ['ber', 0xa8744e]]]],
+  pop: [[1999, 'pop1', [A9('pop1'), ['civ0', 0xa8744e], ['civ', 0xd9a47c]]], [9999, 'pop2', [A9('pop2'), ['civ0', 0xd9a47c], ['civf', 0xe6b892]]]],
+  astro: [[9999, 'astro', [A9('astro'), ['off', 0xa8744e], ['civf', 0xe6b892]]]],
+  green: [[9999, 'green', [A9('green'), ['civf', 0xc98a66], ['civ0', 0xd9a47c]]]]
+};
+const vWho = (id, y = yr()) => (VYR[id] || VYR.old).find(e => y <= e[0]);
+VIP6.push({ id: 'pop', n: 'A singer for the troops', w: ['mo', 52], art: 'song1', t: 'One voice, one crate, and everybody knows the words.', y: [1974, 2099] }, { id: 'green', n: 'The Botanic Gardens', w: ['green', 50], art: 'botan', t: 'She looks for shade, flowers and birds.', y: [1970, 2099] }, { id: 'astro', n: 'The first woman in space', w: ['mind', 62], art: 'space', t: 'She was up there. Now she wants to see who comes next.', y: [2034, 2099], lv: 4 });
+for (const v of VIP6) { if (v.id === 'min') v.t = 'One hour, and nothing stays unseen.'; if (v.id === 'nd') v.n = 'National Day visit'; if (v.id === 'safday') v.n = 'Armed Forces Day visit'; } Object.assign(OUTG, { vip_pop: 'home', vip_green: 'find', vip_astro: 'train' });
+const VSN = { green: ['Green', 'palm'], mo: ['Morale', 'happy'] }, vsN = k => SN[k] || VSN[k] || VSN.mo;
+{ const V0 = Vip6.val; Vip6.val = function (k) { return k === 'green' ? greenNow() : V0.call(this, k); }; }
+const GKINDS = new Set(['bunk', 'class', 'rec', 'med', 'quiet', 'visit', 'office', 'hq', 'parade', 'canteen']);
+/* how green the camp is: trees and gardens within reach of its houses */
+const greenNow = () => { const L = S.blds.filter(b => b.b >= 1 && GKINDS.has(b.t)); if (!L.length) return 0; return clamp(L.reduce((a, b) => a + Math.min(100, nearOf(b).gr / 21.4 * 100), 0) / L.length, 0, 100); };
+
+/* ---- the painted faces of the guests: three on one strip ---- */
+const vIdx = ex => ex === 'happy' ? 1 : /^(worry|sad|angry|scared|tired)$/.test(ex) ? 2 : 0;
+const vPor = (v, ex, alt = '') => `<img class="vp92" alt="${esc(alt)}" src="img/v_${v}.webp" style="aspect-ratio:${VMET[v][0]}/${VMET[v][1]};object-fit:cover;object-position:${vIdx(ex) * 50}% 0">`;
+const vAv = (v, cl = 'av', alt = '') => { const i = VAV.indexOf(v); return `<i class="${cl} va92" role="img" aria-label="${esc(alt)}" style="background-image:url(img/v_av.webp);background-size:1300% 200%;background-position:${i % 13 / 12 * 100}% ${Math.floor(i / 13) * 100}%"></i>`; };
+{ const P0 = Pics.por, A0 = Pics.av; Pics.por = function (who, ex = 'ok') { const v = WHO[who] && WHO[who].v92; return v ? `<div class="por x-${ex}">${vPor(v, ex, WHO[who].n)}${emoB(ex)}</div>` : P0.call(this, who, ex); }; Pics.av = function (who, ex = 'ok', cl = 'av') { const v = WHO[who] && WHO[who].v92; return v ? vAv(v, cl, WHO[who].n) : A0.call(this, who, ex, cl); }; }
+
+/* ---- the plan of the visits ---- */
+const BY92 = { disc: ['parade', 'arm', 'guard', 'barber', 'bunk', 'store', 'db'], fit: ['fit', 'soc', 'track', 'climb', 'seas', 'gym', 'pool', 'tower'], field: ['field', 'battle', 'urban', 'nav'], aim: ['range', 'sim', 'grenade', 'combat'], mind: ['class', 'lab', 'lib', 'sim'], mo: ['cook', 'canteen', 'rec', 'visit', 'quiet', 'med'], green: ['quiet', 'visit', 'cook', 'rec', 'class'] };
+const Vis92 = {
+  q: () => { const e = e6(); return e.vq || (e.vq = []); }, at(id) { return this.q().find(v => v.id === id) || (e6().vip && e6().vip.id === id ? e6().vip : null); },
+  def: id => VIP6.find(v => v.id === id), who(v) { const w = vWho(v.id, dateOf(v.d).y)[1]; return w === 'mdef' ? 'mdef' : 'v_' + w; }, days: v => v.d - S.day,
+  name(v) { const e = vWho(v.id, dateOf(v.d).y), a = WHO[this.who(v)].n; return e[3] ? `${a} and ${WHO['v_' + e[3]].n}` : a; },
+  /* the places they want to see: one for the programme "show what they can do", one of their own */
+  places(id, seed) { const A_ = Tour8.list(), v = this.def(id), pickT = (L, no, s) => { const C = L.filter(t => A_[t] && t !== no); return C.length ? C[Math.floor(hash2(seed, s) * C.length)] : ''; }, b = pickT(BY92[v.w[0]] || BY92.mo, '', 3); return { b, a: pickT([...BY92.field, ...BY92.aim, ...BY92.fit], b, 7), c: pickT(['cook', 'canteen'], b, 9) }; },
+  first: v => v.op === 0 || v.op < 0 || v.op === undefined ? 'parade' : v.op === 1 ? v.pl.a : v.pl.c,
+  /* the day: about thirty days ahead, when somebody is here to be seen */
+  pickDay() { const ok = d => S.cls.some(q => (q.st === 'train' || q.st === 'sail') && d >= q.d0 + 10 && d <= lastDay(q) - 1) || (RT.ferry && RT.ferry.day && RT.ferry.L.length && d >= RT.ferry.day + 12); for (const o of [30, 31, 29, 32, 28, 33, 34, 35, 36, 37]) if (ok(S.day + o)) return S.day + o; return S.day + 30; },
+  add(id, day) { const e = e6(), v = { id, d: day, op: -1, pl: this.places(id, day), n0: S.day }; this.q().push(v); this.q().sort((a, b) => a.d - b.d); e.vx = Math.max(e.vx || 0, S.day + 38 + rint(0, 18)); Ev6.add('vip', id, 9.6); return v; },
+  morning(e, L, d, y, busy) {
+    const q = this.q(); if (e.vip && e.vip.d > S.day && !q.some(v => v.id === e.vip.id)) { q.push({ pl: this.places(e.vip.id, e.vip.d), ...e.vip }); e.vip = null; } e.vq = q.filter(v => v.d >= S.day && this.def(v.id)); const now = e.vq.find(v => v.d === S.day); if (now) { e.vip = now; e.vq = e.vq.filter(v => v !== now); Ev6.add('vipday', now.id, 10.05); this.warm(now); return 1; }
+    for (const v of e.vq) { const n = this.days(v); if (n === 7 || n === 1) { const t = `${WHO[this.who(v)].n} comes ${n === 1 ? 'tomorrow' : 'in a week'}`; note('crown', t); if (!Main.sk && !Main.flm) UI.toast('crown', t, 'good', 5600); } } if (busy || !L.length && !S.cls.some(c => c.st === 'sail') || hqL() < 2) return busy;
+    /* two days of the year belong to the calendar */ const md = VIP6.find(v => { if (!v.md || (e.vmd || {})[v.id] === d.y) return 0; const t = dayOf(d.y, v.md[0] + 1, v.md[1]) - S.day; return t >= 8 && t <= 31; }); if (md) { (e.vmd = e.vmd || {})[md.id] = d.y; this.add(md.id, dayOf(d.y, md.md[0] + 1, md.md[1])); return 1; }
+    if (S.day >= (e.vx || 0)) { const used = new Set(e.vq.map(v => v.id)), C = VIP6.filter(v => !v.md && !used.has(v.id) && (!v.lv || hqL() >= v.lv) && (!v.y || y >= v.y[0] && y <= v.y[1]) && !(e.vlast || []).slice(-5).includes(v.id) && e.lastV !== v.id); if (C.length) { const v = pick(C), day = this.pickDay(); if (!e.vq.some(o => Math.abs(o.d - day) < 6)) { (e.vlast = e.vlast || []).push(v.id); if (e.vlast.length > 8) e.vlast.shift(); this.add(v.id, day); return 1; } } e.vx = S.day + 4; } return busy;
+  },
+  /* their figures are fetched before they come */ warm(v) { for (const f of vWho(v.id, dateOf(v.d).y)[2]) if (f[0][0] === '@') Px.want(f[0].slice(1)); },
+  /* what one can expect today, from -20 to 25 */
+  mark(t) { const b = Tour8.list()[t]; if (!b) return null; const k = keepOf(b), w = k && Kp.open(k); return clamp((fv(b) - 92) * .13 + (Vip6.val(TOUR8[t][1]) - 46) * .22 + (w ? -2.5 : k ? 1 : 0), -8, 9); },
+  guess(v) { const D = this.def(v.id), op = Math.max(0, v.op), own = typeof hqSquare === 'function' && hqSquare(), base = ((Vip6.val(D.w[0]) - D.w[1]) + (Vip6.val(VIPO[op][2]) - 46) * .6) * .5 + (own ? 8 : 0) + roleB('sec') * .02 + (Old8.a('visit') ? 2 : 0); let s = base; for (const t of [this.first(v), v.pl.b]) s += t && this.mark(t) !== null ? this.mark(t) : -1; return s; },
+  chips() { if (!S || S.demo || !S.e6) return ''; const L = this.q().filter(v => v.d >= S.day).slice(0, 2); return L.map(v => { const n = this.days(v), w = WHO[this.who(v)]; return `<button class="vi92" data-a="visit92" data-v="${v.id}" aria-label="${esc(w.n)}, in ${n} days" data-tip="x:${esc(this.def(v.id).n)}, ${dstr(v.d)}">${Pics.av(this.who(v))}<b>${n ? n + ' d' : 'now'}</b></button>`; }).join(''); }
+};
+/* one line: what they look at and how it is */
+const vBar = (k, need) => { const v = Vip6.val(k), N = vsN(k); return `<div class="vb92"><span>${pic(N[1])}<b>${N[0]}</b></span><i class="vbb"><u style="width:${clamp(v, 0, 100)}%;background:${v >= need ? 'var(--ok)' : v >= need - 8 ? '#e0a63a' : '#c9543c'}"></u><s style="left:${need}%"></s></i><em>${v.toFixed(0)} <small>of ${need}</small></em></div>`; };
+const vPlace = (t, lab) => { const b = t && Tour8.list()[t]; if (!t) return ''; if (!b) return `<button class="vl92" data-a="wantb" data-v="${t}">${pic(TYPEI[t] || BLD[t].ic)}<span><b>${BLD[t].n}</b><small>${lab}</small></span><em class="bd1">missing</em></button>`; const m = Vis92.mark(t); return `<button class="vl92" data-a="showb" data-v="${t}">${Pics.own(b)}<span><b>${BLD[t].n}</b><small>${lab}. Works at ${Math.round(fv(b))}%</small></span><em class="${m >= 1 ? 'gd1' : m < -1 ? 'bd1' : ''}">${pic(m >= 1 ? 'happy' : m < -1 ? 'sad' : 'smile')}</em></button>`; };
+const vProg = (v, a) => `<div class="vo92">${VIPO.map((o, i) => `<button class="${v.op === i ? 'on' : ''}" data-a="${a}" data-v="${a === 'card6' ? i : v.id + ':' + i}">${pic(o[3])}<b>${o[0]}</b><small>counts ${vsN(o[2])[0].toLowerCase()}</small></button>`).join('')}</div>`;
+const vGuess = v => { const g = Vis92.guess(v), k = g > 8 ? 2 : g > -6 ? 1 : 0; return `<div class="vg92 g${k}">${pic(['sad', 'smile', 'happy'][k])}<span><b>${['Today they would not be content', 'Today they would be content', 'Today they would be delighted'][k]}</b><i class="vbb"><u style="width:${clamp((g + 20) / 45 * 100, 3, 100)}%"></u><s style="left:${14 / 45 * 100}%"></s><s style="left:${28 / 45 * 100}%"></s></i></span></div>`; };
+/* the page of a visit */
+Sheet.visit92 = () => {
+  const v = Vis92.at(UI.id), D = v && Vis92.def(v.id); if (!v) return { ic: 'crown', t: 'Visits', bk: 'cal', h: '<p class="note">No visit is planned. Nadia tells you a month before.</p>' }; if (!v.pl) v.pl = Vis92.places(v.id, v.d); const w = Vis92.who(v), n = Vis92.days(v), P = Vis92.first(v);
+  return { ic: 'crown', t: 'Visit', bk: 'cal', hx: `<span class="lvb">${n > 0 ? `in ${plural(n, 'day')}` : 'today'}</span>`, h: `<div class="vh92">${WHO[w].v92 ? vPor(WHO[w].v92, 'ok', WHO[w].n) : `<img class="vp92" alt="" src="img/${WHO[w].f(yr())}.webp">`}<div><small class="vk92">${esc(D.n)}</small><h2>${esc(Vis92.name(v))}</h2><p>${esc(WHO[w].r)}</p><p class="vd92">${pic('calendar')}<b>${dstr(v.d, 1)}, 1000</b></p><p>${esc(D.t)}</p></div></div>${vGuess(v)}<h3>They look at</h3>${vBar(D.w[0], D.w[1])}<h3>They want to see</h3><div class="vls92">${vPlace(P, 'First')}${vPlace(v.pl.b, 'Then')}<p class="note">The last place is your choice on the day.</p></div><h3>The programme</h3>${vProg(v, 'visop')}` };
+};
+A.visit92 = v => { const q = Vis92.q(); UI.open('visit92', v || (q[0] ? q[0].id : '')); }; A.visop = a => { const [id, i] = a.split(':'), v = Vis92.at(id); if (v) { v.op = +i; Sfx.play('tap'); UI.render(); Main.dirty = 1; } };
+/* Nadia tells it */
+Vip6.ask = async function () {
+  const v = Vis92.q().find(q => q.op < 0) || Vis92.q()[0]; if (!v) return; const D = Vis92.def(v.id), w = Vis92.who(v), n = Vis92.days(v); if (v.id === 'pop') D.art = w === 'v_pop1' ? 'song1' : 'song2'; if (!v.pl) v.pl = Vis92.places(v.id, v.d); Vis92.warm(v);
+  await Talk.say({ who: 'nadia', ex: 'ok', t: n > 20 ? 'A letter, General. Somebody important wants to see us. We have a month.' : `A letter, General. Somebody important comes on ${dstr(v.d)}.` });
+  const r = await new Promise(res => { card6.r = i => { card6.r = null; UI.unmodal(); res(i); }; Sfx.play('page'); UI.modal(`<div class="c6 vc92"><div class="vt92">${pic7(D.art)}${WHO[w].v92 ? vPor(WHO[w].v92, 'ok', WHO[w].n) : `<img class="vp92" alt="" src="img/${WHO[w].f(yr())}.webp">`}</div><div class="ct6"><span class="ck6">${n > 0 ? `Visit in ${plural(n, 'day')}, ${dstr(v.d)}` : 'Today'}</span><h2>${esc(D.n)}</h2><b class="cs6">${esc(Vis92.name(v))}</b><p>${esc(D.t)}</p>${vBar(D.w[0], D.w[1])}<p class="vw92">${pic('eye')}<span>They want to see: <b>${[v.pl.b].filter(Boolean).map(t => BLD[t].n.toLowerCase()).join(', ') || 'whatever you show'}</b></span></p></div><h3>What do we show them first?</h3>${vProg(v, 'card6')}<small class="cx6">You can change this until the day. The date is in the calendar.</small></div>`, 'wide6'); });
+  v.op = Math.max(0, Math.min(2, r | 0)); note('crown', `${D.n}: ${WHO[w].n}, ${dstr(v.d)}`);
+};
+/* the day itself: the guest speaks with his own voice and face */
+{ const D0 = Vip6.day; Vip6.day = async function () { const e = e6(), v = e.vip; if (v) { const Y = vWho(v.id, dateOf(v.d).y), P = VP92[Y[1]], w = Vis92.who(v); GST8[v.id] = P ? { who: w, z: P[3], zw: Y[3] ? 'v_' + Y[3] : w, a: P[2], f: Y[2] } : { ...GST8.min, f: Y[2] }; Tour8.pl = v.pl || null; const D = Vis92.def(v.id); if (v.id === 'pop') D.art = Y[1] === 'pop1' ? 'song1' : 'song2'; Vis92.warm(v); } await D0.call(this); Tour8.pl = null; }; }
