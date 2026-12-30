@@ -2190,6 +2190,8 @@ body:has(#spd:not([hidden])) #np8{bottom:calc(172px + var(--sab,0px))}
 #t95[hidden]{display:none}
 #t95.out{opacity:0;transform:scale(1.4);transition:opacity .62s cubic-bezier(.5,0,.8,.6),transform .7s cubic-bezier(.45,0,.9,.6)}
 #title.t95{background:radial-gradient(ellipse 72% 78% at 50% 44%,rgba(2,6,16,0) 58%,rgba(2,6,16,.42))}
+/* the buttons wait below their places: no scroll bar for them, it would push the name aside */
+#title.t95{scrollbar-width:none}#title.t95::-webkit-scrollbar{display:none}#title.w95{overflow:hidden}
 #title.t95::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(2,6,16,0) 54%,rgba(2,6,16,.72) 90%);transition:opacity .6s}
 #title.w95::before{opacity:0;transition:none}
 /* the name is drawn into this place */
