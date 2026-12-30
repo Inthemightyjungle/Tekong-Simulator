@@ -14,7 +14,7 @@ Object.assign(ICON, {
 for (const n of ['share96', 'plus96', 'dots96', 'lines96', 'inst96', 'full96', 'out96']) PLAIN.add(n);
 
 const App96 = {
-  WEB: 'https://inthemightyjungle.github.io/Tekong-Simulator/', ev: null, st: '', app: 0, frame: 0, web: 0, asked: 0, r: 0,
+  WEB: 'https://inthemightyjungle.github.io/Tekong-Simulator/', ev: null, st: '', app: 0, frame: 0, web: 0, asked: 0, r: 0, win: /Windows/.test(navigator.userAgent), osx: /Macintosh/.test(navigator.userAgent),
   /* only the game's own web page has a manifest. In another page's frame nothing can be installed */
   start() {
     const mm = m => { try { return matchMedia(m).matches; } catch (e) { return false; } }; this.app = navigator.standalone === true || ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => mm(`(display-mode:${m})`)) && !document.fullscreenElement ? 1 : 0; this.touch = mm('(pointer:coarse)') ? 1 : 0;
@@ -23,7 +23,7 @@ const App96 = {
     addEventListener('appinstalled', () => this.done());
     document.addEventListener('fullscreenchange', () => { if (UI.modalOn && $('#modal [data-a="full96"]')) A.menu(); });
     if (this.web) this.keep(); if (this.app) try { navigator.storage.persist().catch(() => { }); } catch (e) { /* the browser decides by itself */ }
-    setInterval(() => this.tick(), 400);
+    if (!Desk96.busy) this.late(); setInterval(() => this.tick(), 400);
   },
   /* what was seen once also opens without a connection */
   keep() {
@@ -31,15 +31,19 @@ const App96 = {
     navigator.serviceWorker.register('sw.js', { scope: './' }).then(() => navigator.serviceWorker.ready).then(r => setTimeout(() => { const w = navigator.serviceWorker.controller || r.active; if (w) w.postMessage({ seen: [...new Set(performance.getEntriesByType('resource').map(e => e.name))] }); }, 6000)).catch(() => { });
   },
 
+  /* the answer of the Claude app comes a little later */
+  late() { if (Desk96.own && Desk96.st !== 'available') this.app = 1; if (typeof Main === 'undefined' || Main.mode !== 'title') return; if (this.st === 'page' && UI.modalOn && $('#modal .ap96')) { if (this.app || Desk96.st === 'installed') { this.st = ''; UI.unmodal(); } else if (Desk96.st === 'available') this.card(); } const w = this.kind() + this.on(); if (w !== this.lw) { this.lw = w; if (!UI.modalOn && !$('#title').hidden && !(Tit95.on && Tit95.wait)) Main.menu(); } },
+
   /* ---- which way does this browser have? ---- */
   kind() {
-    if (this.app) return ''; if (!this.web) return 'page'; const u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u) || /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
+    if (this.app) return ''; if (Desk96.st === 'available') return 'claude'; if (Desk96.st === 'installed') return Desk96.d.install.open ? 'open' : ''; if (!this.web) return 'page'; const u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u) || /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
     if (/FBAN|FBAV|FB_IAB|Instagram|\bLine\/|MicroMessenger|Snapchat|TikTok|musical_ly|Bytedance|LinkedInApp|Pinterest\/|; wv\)/i.test(u) || ios && !/Safari\//.test(u)) return 'inapp';
     if (this.ev || 'install' in navigator) return 'tap'; if (ios) return 'ios';
     if (/Android/i.test(u)) return /SamsungBrowser/.test(u) ? 'samsung' : /Firefox/.test(u) ? 'fxa' : 'android'; if (/Firefox/.test(u)) return 'other'; if (/Chrom/.test(u)) return 'pc'; return /Macintosh/.test(u) && /Safari\//.test(u) ? 'mac' : 'other';
   },
   STEPS: {
-    ios: [['share96', 'Tap <b>Share</b>', 'It may hide behind the three dots'], ['plus96', 'Choose <b>Add to Home Screen</b>', 'A little further down'], ['check', 'Tap <b>Add</b>']],
+    claude: [['lines96', 'Open the menu at the <b>name of this page</b>'], ['inst96', 'Choose <b>Install as app</b>', 'It may hide under Details'], ['check', 'Press <b>Install</b>']],
+    ios: [['share96', 'Tap <b>Share</b>', 'It may hide behind the three dots'], ['plus96', 'Choose <b>Add to Home Screen</b>', 'Further down. Not there? Open the page in Safari first'], ['check', 'Tap <b>Add</b>']],
     android: [['dots96', 'Tap the <b>three dots</b> of the browser'], ['inst96', 'Choose <b>Add to Home screen</b>'], ['check', 'Tap <b>Install</b>']],
     samsung: [['lines96', 'Tap the <b>three lines</b> below'], ['plus96', 'Choose <b>Add page to</b>, then <b>Home screen</b>'], ['check', 'Tap <b>Add</b>']],
     fxa: [['dots96', 'Tap the <b>three dots</b>'], ['plus96', 'Choose <b>Add to Home screen</b>'], ['check', 'Tap <b>Add</b>']],
@@ -47,45 +51,54 @@ const App96 = {
     mac: [['share96', 'Press <b>Share</b> beside the address'], ['plus96', 'Choose <b>Add to Dock</b>'], ['check', 'Press <b>Add</b>']],
     inapp: [['dots96', 'Tap the <b>three dots</b> on top'], ['out96', 'Choose <b>Open in browser</b>'], ['inst96', 'Press <b>Install</b> there']]
   },
-  small: () => Ph96.small() || Math.min(screen.width, screen.height) < 600,
+  /* a real phone, whatever the size of the window */
+  small() { return !!this.touch && Math.min(screen.width, screen.height) < 600; },
 
   /* ---- the card ---- */
   card(st = '') {
-    const k = this.kind(), ph = this.small(), tab = !ph && this.touch, dev = ph ? 'phone' : tab ? 'tablet' : 'PC', home = ph || tab ? 'home screen' : 'desktop', no = (t = 'Not now') => `<button class="btn paper wide" data-a="ins96no">${t}</button>`, H = (t, l) => `<div class="ic96"><img alt="" src="img/${this.face()}.webp"></div><h2>${t}</h2>${l ? `<p class="lead">${l}</p>` : ''}`; if (!st) st = k === 'page' ? 'page' : /^(tap|android|pc)$/.test(k) ? 'ask' : 'steps'; this.st = st; let h;
-    const mine = !this.app && this.mine() ? `<button class="btn paper wide" data-a="svfile">${pic('save')}Take my school along</button>` : '';
-    if (st === 'page') h = H(`Install it on your ${dev}`, 'The game has a web page of its own. There it takes one press.') + `<a class="btn sun wide" href="${this.WEB}" target="_blank" rel="noopener" data-a="ins96go">${pic('out96')}Open the web page</a>${mine}${no()}`;
-    else if (st === 'ask' || st === 'now') h = H('Install the game', `It starts from your ${home}${ph || tab ? ' and fills the whole screen' : ', in a window of its own'}.`) + `<button class="btn sun wide" data-a="ins96">${pic('inst96')}Install</button>${no()}`;
+    const k = this.kind(), ph = this.small(), tab = !ph && this.touch, pc = !ph && !tab, dev = ph ? 'phone' : tab ? 'tablet' : 'PC', no = (t = 'Not now') => `<button class="btn paper wide" data-a="ins96no">${t}</button>`; if (!st) st = k === 'page' ? 'page' : /^(tap|android|pc|claude)$/.test(k) ? 'ask' : 'steps'; this.st = st; let h;
+    /* the picture is the icon itself, with its name, as it will lie there */
+    const H = (t, l) => `<div class="ic96"><img alt="" src="${ICON96}"><b>${pc ? esc(document.title) : 'Tekong'}</b></div><h2>${t}</h2>${l ? `<p class="lead">${l}</p>` : ''}`, to = this.place(), goes = `This icon goes ${to === 'Applications' ? 'into your Applications' : to === 'Dock' ? 'into your Dock' : `on your ${to}`}. One ${pc ? 'click' : 'tap'} and you play.`;
+    const mine = !this.app && this.mine() ? `<button class="btn paper wide" data-a="svfile">${pic('save')}Take my school along</button>` : '', qr = this.phone();
+    if (st === 'page') h = H(`Install it on your ${dev}`, `The game has a web page of its own. There it takes one ${pc ? 'click' : 'tap'}.`) + `<a class="btn sun wide" href="${this.WEB}" target="_blank" rel="noopener" data-a="ins96go">${pic('out96')}Open the web page</a>${mine}${no()}${qr}`;
+    else if (st === 'ask' || st === 'now') h = H('Install the game', goes) + (this.edge() ? '<p class="note ed96">Edge asks once more: tick <b>Create Desktop shortcut</b></p>' : '') + `<button class="btn sun wide" data-a="ins96">${pic('inst96')}Install</button>${no()}${qr}`;
     else if (st === 'wait') h = H('One moment', '') + `<div class="wt96"><i></i></div>${no('Close')}`;
-    else if (st === 'done') h = H('Installed', `Open it from your ${home}. Your schools are there too.`) + `<button class="btn sun wide" data-a="unmodal">${pic('check')}Good</button>`;
-    else { const L = this.STEPS[k === 'tap' ? this.touch ? 'android' : 'pc' : k]; h = H('Install the game', L ? '' : 'This browser cannot do it. Open the page in Chrome or Edge.') + (L ? `<ol class="sp96">${L.map((q, i) => `<li><em>${i + 1}</em>${pic(q[0])}<span>${q[1]}${q[2] ? `<small>${q[2]}</small>` : ''}</span></li>`).join('')}</ol>` : '') + (/^(android|pc)$/.test(k) ? `<div class="wt96"><i></i><small>Or wait a moment: the button may come here</small></div>` : '') + (k === 'inapp' && /Android/i.test(navigator.userAgent) ? `<a class="btn sun wide" href="intent://${this.WEB.slice(8)}#Intent;scheme=https;package=com.android.chrome;end">${pic('out96')}Open in Chrome</a>` : /^(inapp|other)$/.test(k) ? `<button class="btn sun wide" data-a="ins96copy">${pic('swap94')}Copy the address</button>` : '') + (k === 'ios' ? mine : '') + no(k === 'ios' ? 'Close' : 'Not now'); }
+    else if (st === 'done') h = H('Installed', `Look for this icon ${to === 'Applications' ? 'in your Applications' : to === 'Dock' ? 'in your Dock' : `on your ${to}`}${this.win ? ' or in the Start menu' : ''}. Your schools are there too.`) + `<button class="btn sun wide" data-a="unmodal">${pic('check')}Good</button>${qr}`;
+    else { const L = this.STEPS[k === 'tap' ? this.touch ? 'android' : 'pc' : k]; h = H('Install the game', L ? k === 'inapp' ? '' : goes : 'This browser cannot do it. Open the page in Chrome or Edge.') + (L ? `<ol class="sp96">${L.map((q, i) => `<li><em>${i + 1}</em>${pic(q[0])}<span>${q[1]}${q[2] ? `<small>${q[2]}</small>` : ''}</span></li>`).join('')}</ol>` : '') + (/^(android|pc)$/.test(k) ? `<div class="wt96"><i></i><small>Or wait a moment: the button may come here</small></div>` : '') + (k === 'inapp' && /Android/i.test(navigator.userAgent) ? `<a class="btn sun wide" href="intent://${this.WEB.slice(8)}#Intent;scheme=https;package=com.android.chrome;end">${pic('out96')}Open in Chrome</a>` : /^(inapp|other)$/.test(k) ? `<button class="btn sun wide" data-a="ins96copy">${pic('swap94')}Copy the address</button>` : '') + (k === 'ios' ? mine : '') + no(k === 'ios' ? 'Close' : 'Not now') + (L ? '' : qr); }
     UI.modal(h, 'ap96');
   },
-  face: () => { const b = WHO.gen.f(yr096()), X = CAST4[b]; return X && X.full && X.full.happy || b; },
+  /* the web page as a code: from the PC's screen straight to the phone */
+  phone() { return this.touch ? '' : `<div class="qr96">${QR96}<span><b>And on your phone</b>Point its camera here</span></div>`; },
+  /* where the icon will lie */
+  place() { return this.touch ? 'home screen' : this.osx ? this.kind() === 'mac' ? 'Dock' : 'Applications' : 'desktop'; },
+  edge() { return this.win && !this.touch && /\bEdg\//.test(navigator.userAgent) && this.kind() === 'tap'; },
   /* a school of one's own that could come along */
   mine: () => !!(Main.info('camp') || Main.info('free')),
   redraw() { if (typeof Main !== 'undefined' && Main.mode === 'title' && !UI.modalOn && !$('#title').hidden && !(Tit95.on && Tit95.wait) && !$('#title [data-a="ins96c"]')) Main.menu(); },
   no() { Prof.opt.ins = Prof.opt.ins || 1; Main.keep(); this.st = ''; UI.unmodal(); },
-  done() { this.ev = null; if (typeof Main === 'undefined') return; Prof.opt.ins = 2; Main.keep(); if (Main.mode === 'title') { UI.unmodal(); Main.menu(); this.card('done'); } else UI.toast('check', 'Installed. It is on your ' + (this.touch ? 'home screen' : 'desktop'), 'good', 5200); },
+  done() { this.ev = null; if (typeof Main === 'undefined') return; Prof.opt.ins = 2; Main.keep(); if (Main.mode === 'title') { UI.unmodal(); Main.menu(); this.card('done'); } else UI.toast('check', 'Installed. Look for the icon', 'good', 5200); },
   /* offered once by itself: when the start page stands still */
-  tick() { if (typeof Main === 'undefined' || this.asked || this.app || Prof.opt.ins || Main.mode !== 'title' || Tit95.on && Tit95.wait || UI.modalOn || document.hidden || $('#title').hidden || !$('#title .tm4')) { this.r = 0; return; } const n = performance.now(); if (!this.r) { this.r = n; return; } if (n - this.r < 900) return; this.asked = 1; this.card(); },
+  tick() { if (typeof Main === 'undefined' || this.asked || this.app || Prof.opt.ins || Main.mode !== 'title' || Tit95.on && Tit95.wait || UI.modalOn || document.hidden || $('#title').hidden || !$('#title .tm4')) { this.r = 0; return; } const n = performance.now(); if (!this.r) { this.r = n; return; } if (n - this.r < (Desk96.busy ? 6000 : 900)) return; /* once it is installed there is nothing to offer */ if (!this.kind() || this.kind() === 'open') return; this.asked = 1; this.card(); },
 
   /* ---- one more button on the start page and in the menu ---- */
-  on() { return !this.app && !!this.kind() && !(Prof.opt.ins === 2 && !this.ev); },
-  tile() { return this.on() ? `<button class="tile" data-a="ins96c">${pic('inst96')}<span>Install</span></button>` : ''; },
+  on() { const k = this.kind(); return !this.app && !!k && (/^(claude|open)$/.test(k) || !(Prof.opt.ins === 2 && !this.ev)); },
+  tile() { return this.on() ? `<button class="tile" data-a="ins96c">${pic(this.kind() === 'open' ? 'out96' : 'inst96')}<span>${this.kind() === 'open' ? 'Open app' : 'Install'}</span></button>` : ''; },
   row() { const f = !(this.app && this.touch) && this.fsOk() ? `<button class="tile ${document.fullscreenElement ? 'on96' : ''}" data-a="full96">${pic('full96')}<span>Full screen</span></button>` : '', t = this.tile(); return t || f ? `<div class="r3 r96">${t}${f}</div>` : ''; },
 
   /* ---- a phone's browser gives the whole screen when the game begins ---- */
   fsOk: () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled),
   full(on) { const d = document, e = d.documentElement; try { const p = on ? (e.requestFullscreen ? e.requestFullscreen({ navigationUI: 'hide' }) : e.webkitRequestFullscreen()) : (d.exitFullscreen || d.webkitExitFullscreen).call(d); if (p && p.catch) p.catch(() => { }); } catch (x) { /* not here */ } },
-  play() { if (Ph96.small() && this.touch && !this.app && Prof.opt.fs !== 0 && this.fsOk() && !document.fullscreenElement) this.full(1); }
+  play() { if (this.small() && !this.app && Prof.opt.fs !== 0 && this.fsOk() && !document.fullscreenElement) this.full(1); }
 };
 /* the General as he looks when the game begins */
 const yr096 = () => typeof S !== 'undefined' && S && S.blds ? yr() : 1967;
 App96.start();
 
 Object.assign(A, {
-  ins96c() { Sfx.play('page'); const k = App96.kind(); if (App96.ev || k === 'tap') return A.ins96(); App96.card(k === 'page' ? 'page' : 'steps'); },
+  ins96c() { const k = App96.kind(); if (k === 'open') { Sfx.play('tap'); try { Desk96.d.install.open().catch(() => { }); } catch (e) { /* it opens from its icon */ } return; } Sfx.play('page'); /* a PC has two ways on one card: here, and on the phone */ if (k === 'claude' || !App96.touch && (App96.ev || k === 'tap')) return App96.card('ask'); if (App96.ev || k === 'tap') return A.ins96(); App96.card(k === 'page' ? 'page' : 'steps'); },
   async ins96() {
+    /* the Claude desktop app shows its own question, and this must be the first thing after the click */
+    if (App96.kind() === 'claude') { let p, r = ''; try { p = Desk96.d.install.request(); } catch (x) { return App96.card('steps'); } App96.card('wait'); try { r = await p; } catch (x) { r = 'failed'; } await Desk96.ask(); if (r === 'installed') App96.done(); else if (r === 'cancelled') App96.no(); else if (App96.st === 'wait') App96.card('steps'); return; }
     if (App96.ev) { const e = App96.ev; App96.ev = null; let r = null; try { e.prompt(); App96.card('wait'); r = await e.userChoice; } catch (x) { return App96.card('steps'); } if (!r || r.outcome !== 'accepted') App96.no(); return; }
     if ('install' in navigator && App96.web) { let p; try { p = navigator.install(); } catch (x) { return App96.card('steps'); } App96.card('wait'); try { await p; if (App96.st === 'wait') App96.done(); } catch (x) { if (x && x.name === 'AbortError') App96.no(); else App96.card('steps'); } return; }
     App96.card('steps');

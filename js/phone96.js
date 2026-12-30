@@ -1,10 +1,12 @@
 'use strict';
-/* ---------- Version 9.6, phones: the island fills the screen ----------
+/* ---------- Version 9.6, phones, tablets and small windows: the island fills the screen ----------
    A thin line on top, round buttons below, short messages that go by themselves, and one list for everything that waits.
-   While a finger moves the map the controls step aside. Computers and tablets keep what they had. */
+   While a finger moves the map the controls step aside. A big window on a computer keeps what it had. */
 const Ph96 = {
-  on: 0, tall: 1, asks: null, mv: 0,
-  small: () => Math.min(innerWidth, innerHeight) < 600,
+  on: 0, tall: 1, asks: null, mv: 0, tb: 0,
+  /* phones, tablets, and every window that has no room for the big plates: beside a chat, for example */
+  small: () => innerWidth < 1000 || innerHeight < 560 || Ph96.finger() && Math.min(innerWidth, innerHeight) < 900,
+  finger: () => { try { return matchMedia('(pointer:coarse)').matches; } catch (e) { return false; } },
   /* what lives somewhere else on a phone: [what, where] */
   MV: [['bWide', 'hRight'], ['hCls', 'left'], ['lesson', 'msg96'], ['guide', 'msg96'], ['card', 'msg96'], ['toasts', 'msg96']],
 
@@ -13,15 +15,16 @@ const Ph96 = {
     add('span', 'd96', '#hDate', 'append'); add('button', 'f96', '#hDate', 'after', '', { class: 'plate', 'data-a': 'ferry', 'aria-label': 'The next ferry', hidden: '' }); add('div', 'msg96', '#hTop', 'after'); add('button', 'w96', '#msg96', 'append', '', { class: 'plate', 'data-a': 'needs', 'aria-label': 'Not enough of something', hidden: '' });
     add('button', 'bTask', '#bPeople', 'after', `${pic('clip')}<span>To do</span><em id="n96" hidden></em>`, { 'data-a': 'todo', 'aria-label': 'To do: missions, questions, companies' });
     add('div', 'th96', '#left', 'prepend', `<b>To do</b><button class="x" data-a="todo" aria-label="Close">${pic('close')}</button>`); add('div', 'adv96', '#left', 'append', '', { hidden: '' });
+    for (const b of document.querySelectorAll('#dock button')) { const t = b.querySelector('span'); if (t && t.textContent && b.id !== 'bSpeed') b.title = t.textContent; }
     for (const m of this.MV) { const e = $('#' + m[0]); m[2] = document.createComment(m[0]); e.before(m[2]); }
     /* whatever is chosen in the list opens over it, so the list goes away */
     $('#left').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (this.on && b && !/^(todo|misfold)$/.test(b.dataset.a)) this.list(0); });
     /* a finger on the island closes the list and the time buttons */
-    document.addEventListener('pointerdown', e => { if (!this.on || Main.mode !== 'play') return; if (document.body.classList.contains('td96') && !e.target.closest('#left,#bTask')) { this.list(0); this.ate = e.target.id === 'gl' ? performance.now() : 0; } if (Prof.opt.tb && !Story.busy() && !e.target.closest('#spd,#bSpeed')) { Prof.opt.tb = 0; UI.hudH.spd = ''; UI.hud(); } }, true);
+    document.addEventListener('pointerdown', e => { if (!this.on || Main.mode !== 'play') return; if (document.body.classList.contains('td96') && !e.target.closest('#left,#bTask')) { this.list(0); this.ate = e.target.id === 'gl' ? performance.now() : 0; } if (Ph96.tb && !Story.busy() && !e.target.closest('#spd,#bSpeed')) { Ph96.tb = 0; UI.hudH.spd = ''; UI.hud(); } }, true);
   },
   /* phone or not: asked again whenever the size changes */
   fit() {
-    this.make(); const on = this.small() ? 1 : 0, B = document.body.classList; this.tall = innerHeight > innerWidth ? 1 : 0; B.toggle('p96', !!on); B.toggle('l96', !!on && !this.tall); if (on === this.on) return; this.on = on; this.list(0);
+    this.make(); const on = this.small() ? 1 : 0, B = document.body.classList; /* sideways is only what is low: a panel at the side. All others have it below */ this.tall = innerWidth > innerHeight && innerHeight < 600 ? 0 : 1; B.toggle('p96', !!on); B.toggle('l96', !!on && !this.tall); B.toggle('m96', !!on && Math.min(innerWidth, innerHeight) >= 600); if (on === this.on) return; this.on = on; this.list(0);
     for (const [id, to, mark] of this.MV) { const e = $('#' + id); if (!on) mark.after(e); else if (id === 'bWide') $('#bMenu').before(e); else $('#' + to).append(e); } UI.hudH = {}; const g = $('#guide'); if (!g.hidden) Guide.hide(); if (typeof S !== 'undefined' && S && Main.mode === 'play') { UI.shift(); UI.hud(); }
   },
   /* the list of everything that waits */
@@ -49,9 +52,9 @@ const Ph96 = {
 
   /* ---- Android's back gesture closes what is open. Without this it would leave the game ---- */
   back: {
-    w: null, what: () => UI.modalOn ? 'modal' : typeof Room !== 'undefined' && Room.on ? 'room' : UI.kind ? 'sheet' : document.body.classList.contains('td96') ? 'list' : UI.popOn ? 'pop' : View.place ? 'place' : View.paint ? 'paint' : Prof.opt.tb ? 'time' : '',
+    w: null, what: () => UI.modalOn ? 'modal' : typeof Room !== 'undefined' && Room.on ? 'room' : UI.kind ? 'sheet' : document.body.classList.contains('td96') ? 'list' : UI.popOn ? 'pop' : View.place ? 'place' : View.paint ? 'paint' : Ph96.tb ? 'time' : '',
     tick() { if (!('CloseWatcher' in window)) return; const k = Ph96.on && Main.mode === 'play' && this.what(); if (k && !this.w) { try { const w = this.w = new CloseWatcher(); w.onclose = () => { if (this.w === w) this.w = null; this.shut(); }; } catch (e) { this.w = null; } } else if (!k && this.w) { const w = this.w; this.w = null; w.onclose = null; w.destroy(); } },
-    shut() { const k = this.what(), q = c => { const b = document.querySelector(c); if (b) b.click(); return b; }; if (k === 'modal') q('#modal .x'); else if (k === 'room') Room.close(); else if (k === 'sheet') q('#sheet .hd [data-a="back"]') || UI.close(); else if (k === 'list') Ph96.list(0); else if (k === 'pop') UI.pop(null); else if (k === 'place') A.pno(); else if (k === 'paint') UI.stopPaint(); else if (k === 'time') { Prof.opt.tb = 0; UI.hudH.spd = ''; } UI.hud(); }
+    shut() { const k = this.what(), q = c => { const b = document.querySelector(c); if (b) b.click(); return b; }; if (k === 'modal') q('#modal .x'); else if (k === 'room') Room.close(); else if (k === 'sheet') q('#sheet .hd [data-a="back"]') || UI.close(); else if (k === 'list') Ph96.list(0); else if (k === 'pop') UI.pop(null); else if (k === 'place') A.pno(); else if (k === 'paint') UI.stopPaint(); else if (k === 'time') { Ph96.tb = 0; UI.hudH.spd = ''; } UI.hud(); }
   },
 
   /* ---- where the arrow points when the thing itself waits in the list ---- */
@@ -85,10 +88,13 @@ const Ph96 = {
   /* the arrow never lies over a text: messages make room for it, and in the list the glowing frame is enough */
   const T0 = Hand.at; Hand.at = function (t) { if (!Ph96.on) return T0.call(this, t); if (typeof t === 'string') t = Ph96.hand(t); const r = T0.call(this, t), h = $('#hand'), e = !h.hidden && typeof t === 'string' && document.querySelector(t); if (e && e.closest('#left')) h.lastChild.hidden = true; document.body.classList.toggle('ha96', !!(e && e.closest('#hTop'))); return r; };
   const T1 = Hand.hide; Hand.hide = function () { document.body.classList.remove('ha96'); return T1.call(this); };
+  /* the time buttons are folded away here, and remember that by themselves: the bar of a big window stays as it is */
+  const B1 = UI.tbar; UI.tbar = function () { if (!Ph96.on) return B1.call(this); if (Main.mode !== 'play' || !S || S.demo || Show.on || Story.busy() && Story.step() < Story.at('clock')) return false; return !!Ph96.tb && !UI.kind; };
+  const S1 = A.speed; A.speed = function () { if (!Ph96.on) return S1.call(this); UI.pop(null); Ph96.tb = UI.tbar() ? 0 : 1; if (UI.kind) UI.close(true); Ph96.list(0); UI.hudH.spd = ''; Sfx.play('tap'); UI.hud(); };
   /* one press on a time button is enough */
-  for (const k of ['spd', 'skip']) { const F0 = A[k]; A[k] = function (...a) { const r = F0.apply(this, a); if (Ph96.on && Prof.opt.tb) { Prof.opt.tb = 0; UI.hudH.spd = ''; UI.hud(); } return r; }; }
+  for (const k of ['spd', 'skip']) { const F0 = A[k]; A[k] = function (...a) { const r = F0.apply(this, a); if (Ph96.on && Ph96.tb) { Ph96.tb = 0; UI.hudH.spd = ''; UI.hud(); } return r; }; }
 }
-A.todo = () => { const on = !document.body.classList.contains('td96'); UI.pop(null); if (UI.kind) UI.close(true); if (Prof.opt.tb) { Prof.opt.tb = 0; UI.hudH.spd = ''; } Ph96.list(on); Sfx.play(on ? 'pop' : 'tap'); UI.hud(); };
+A.todo = () => { const on = !document.body.classList.contains('td96'); UI.pop(null); if (UI.kind) UI.close(true); if (Ph96.tb) { Ph96.tb = 0; UI.hudH.spd = ''; } Ph96.list(on); Sfx.play(on ? 'pop' : 'tap'); UI.hud(); };
 A.adv96 = v => { const e = (Ph96.L || [])[+v]; if (!e) return; Sfx.play('tap'); A[e[4]](e[5]); };
 
 /* ---- the shelf with plants: one size at a time ---- */

@@ -2263,6 +2263,8 @@ body:has(#title.t95:not([hidden])) #np8.on{transform:none}
    The other part of this file is the offer to install the game. */
 body:not(.p96) :is(#d96,#f96,#w96,#bTask,#th96,#adv96,#msg96){display:none!important}
 body.p96{--g96:rgba(14,43,33,.80);--l96:rgba(255,245,218,.30);--s96:0 1px 5px rgba(4,14,9,.35);--h96:32px;--b96:clamp(38px,min(11.1vw,6.1vh),46px);--low96:calc(8px + var(--sab))}
+/* a tablet or a small window: the same screen, a little bigger */
+body.p96.m96{--h96:37px;--b96:54px;--low96:calc(10px + var(--sab))}
 body.p96.l96{--p96:clamp(300px,46vw,372px);--b96:clamp(38px,11vh,44px);--low96:calc(6px + var(--sab))}
 
 /* ---- one thin line on top ---- */
@@ -2292,6 +2294,8 @@ body.p96 #d96 u{text-decoration:none}
 body.p96 #hTop:not([data-t="0"]) #d96 i,body.p96 #hTop:not([data-t="0"],[data-t="1"]) #d96 .pc,body.p96 #hTop:not([data-t="0"],[data-t="1"],[data-t="2"]) #d96 u,body.p96 #hTop:is([data-t="4"],[data-t="5"]) #bWide,body.p96 #hTop[data-t="5"] #f96{display:none}
 @media (max-width:345px){body.p96 #hTop,body.p96 #hRight{gap:4px}body.p96 #placebar .big{padding:4px 13px;font-size:20px;gap:6px}body.p96 #placebar .rb{width:44px;height:44px}}
 
+body.p96.m96 #hTop{left:calc(9px + var(--sal));right:calc(9px + var(--sar));top:calc(9px + var(--sat));gap:8px}body.p96.m96 #hRight{gap:8px}
+body.p96.m96 :is(#d96,#hMoney,#f96,#hPay b){font-size:20.5px}body.p96.m96 #d96 .pc,body.p96.m96 #hMoney>i,body.p96.m96 #hMoney>i .pc{font-size:24px}body.p96.m96 #f96 .pc{font-size:26px}body.p96.m96 #hTop .rb,body.p96.m96 #hTop .rb .pc{font-size:22px}body.p96.m96 #hTop #bWide .pc{font-size:27px}
 /* ---- short messages under it ---- */
 body.p96 #msg96{grid-template-columns:minmax(0,1fr);transition:margin .16s;position:absolute;left:calc(6px + var(--sal));right:calc(6px + var(--sar));top:calc(12px + var(--h96) + var(--sat));display:grid;gap:6px;justify-items:center;pointer-events:none}
 body.p96 #msg96>button,body.p96 #msg96>#lesson,body.p96 #msg96>#guide,body.p96 #msg96>#card{pointer-events:auto}
@@ -2331,8 +2335,11 @@ body.p96 #dock #bTask{display:grid;position:relative}
 #bTask.hey{animation:hey96 .7s}@keyframes hey96{30%{transform:scale(1.22)}60%{transform:scale(.95)}}
 /* in the first lessons only what is known already */
 body.p96 #dock[data-l="l1"] #bCoy,body.p96 #dock[data-l^="l"] #bHq,body.p96 #dock[data-l^="l"] #bPeople,body.p96 #dock[data-l^="l"] #bTask,body.p96 #dock[data-l^="l"] #bSpeed{display:none}
+body.p96.m96 #dock{gap:11px}body.p96.m96 #dock #bSpeed span{font-size:17px}body.p96.m96 #dock #bSpeed .pc{font-size:20px}body.p96.m96 #msg96{left:calc(9px + var(--sal));right:calc(9px + var(--sar));top:calc(17px + var(--h96) + var(--sat))}
+@media (hover:hover){body.p96 #dock button:hover{background:rgba(45,98,77,.96)}body.p96 #dock button.on:hover{background:rgba(226,150,48,.96)}body.p96 #dock #bBuild:hover{background:linear-gradient(var(--or1),var(--or2));filter:brightness(1.07)}}
 /* the time buttons: one thin panel, gone after a press */
-body.p96 #spd{width:min(400px,calc(100vw - 12px));margin:0 0 4px;padding:4px;gap:4px;border-radius:18px;background:rgba(14,43,33,.90);box-shadow:inset 0 0 0 1px var(--l96),var(--s96)}
+body.p96 #spd{display:grid;gap:4px;transform:none!important;width:min(400px,calc(100vw - 12px));margin:0 0 4px;padding:4px;gap:4px;border-radius:18px;background:rgba(14,43,33,.90);box-shadow:inset 0 0 0 1px var(--l96),var(--s96)}
+body.p96 #spd[hidden]{display:none}body.p96 #spd .ts9,body.p96 #spd .tj9{display:flex;gap:4px;width:100%}body.p96 #spd .ts9 button{flex:1 1 auto}body.p96 #spd .tj9:before{display:none}body.p96 #spd .tj9 button{flex:1 1 0;min-width:0;display:grid;justify-items:center;align-content:center}
 body.p96 #spd button{min-height:38px;min-width:38px;padding:0 6px;font-size:18px;border-radius:13px}body.p96 #spd .tj9 button{min-height:44px;font-size:16px;gap:1px}body.p96 #spd button small{font-size:13.5px}
 /* somebody you follow */
 body.p96 #fcard{margin:0 0 2px;padding:2px 2px 2px 3px;gap:2px;border-radius:24px;background:var(--g96);box-shadow:inset 0 0 0 1px var(--l96),var(--s96)}body.p96 .fb{gap:8px}body.p96 .fb .pf{width:38px;height:38px;border-radius:50%}body.p96 .fb b{font-size:18px}body.p96 .fb small{font-size:14.5px}body.p96 .fb small .pc{font-size:17px}body.p96 .fb .f3{display:none}body.p96 .fb span{gap:1px}body.p96 #fcard .x{width:36px;height:40px;background:none;font-size:14px}body.p96 .fb .gr{transform:scale(.8);margin:0 -4px}
@@ -2361,6 +2368,9 @@ body.p96 .lb.bn{min-height:0;height:23px;padding:0 7px 0 3px;gap:3px;border-radi
 body.p96 .lb.cy{font-size:15px;padding:3px 9px 6px;min-height:0;border-radius:8px;background:rgba(14,43,33,.78);box-shadow:inset 0 -3px 0 var(--c)}
 body.p96 .lb.act{font-size:14.5px;min-height:22px;padding:1px 7px 1px 3px}body.p96 .lb.act .pc{font-size:17px}
 
+/* the whole island from above: small names, so the island itself is seen */
+body.p96.wide .lb.own,body.p96.wide .lb.sale{font-size:14px;padding:2px 7px 3px;gap:0 5px;min-height:0;border-radius:7px;background:rgba(12,32,25,.62);box-shadow:none}body.p96.wide .lb.sale{background:rgba(14,60,45,.82)}body.p96.wide .lb.own small,body.p96.wide .lb.sale small,body.p96.wide .lb.sale .pr{font-size:12.5px}
+
 /* ---- the menu of a building: a low strip instead of the buttons ---- */
 body.p96 #pop{left:calc(6px + var(--sal));right:calc(6px + var(--sar));top:auto;bottom:var(--low96);width:auto;min-width:0;max-width:460px;margin:0 auto;padding:0 7px 8px;border-radius:18px;transform:none!important;box-shadow:0 0 0 1.5px rgba(122,104,58,.85),0 4px 18px rgba(4,14,9,.42);background:rgba(247,239,218,.97)}
 body.p96 #pop .pa,body.p96 #pop .pst{display:none}
@@ -2381,6 +2391,7 @@ body.p96 #sheet .bdv{padding:9px 10px 14px}
 body.p96 .bdv h3{margin:14px 0 7px;font-size:21px}
 body.p96 #sheet .lsn{padding:3px 10px 3px 5px;gap:8px}body.p96 #sheet .lsn .av{width:30px;height:30px;border-radius:50%}body.p96 #sheet .lsn b{font-size:18px}
 body.p96:not(.l96) #sheet .hd{position:relative}body.p96:not(.l96) #sheet .hd::before{content:"";position:absolute;left:50%;top:4px;width:38px;height:3.5px;margin-left:-19px;border-radius:2px;background:rgba(255,245,218,.5)}
+body.p96.m96:not(.l96) #sheet{max-width:560px;max-height:min(56dvh,580px)}body.p96.m96:not(.l96) #sheet.build{max-width:680px;max-height:min(40dvh,310px)}
 body.p96:not(.l96) #sheet.tall96{max-height:calc(100dvh - 60px - var(--sat) - var(--sab))!important}
 .gs96{display:flex;gap:3px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18)}.gs96 button{min-height:32px;padding:3px 9px;border-radius:9px;font:400 16px/1 var(--disp);color:#fff5da}.gs96 .on{background:rgba(255,245,218,.94);color:#7a3608}
 /* the build menu is a shelf: one row of kinds, one row of houses */
@@ -2443,8 +2454,11 @@ body.p96.l96 .c6 .nh6{margin:0 14px;padding:9px 2px 6px}body.p96.l96 .c6 .nh6 b{
 
 /* ---------- the offer to install, and a school as a file ---------- */
 .ap96{width:min(430px,94vw);text-align:center}
-.ic96{width:108px;height:108px;margin:4px auto 12px;border-radius:25px;overflow:hidden;background:radial-gradient(circle at 50% 28%,#ffe3a0,#e09a34 78%);box-shadow:0 0 0 3px #fff8e6,0 6px 18px rgba(60,40,10,.38)}
-.ic96 img{width:100%;height:100%;object-fit:cover;object-position:50% 3%;display:block}
+.ic96{width:fit-content;margin:2px auto 10px;padding:12px 18px 9px;border-radius:20px;background:linear-gradient(160deg,#2f6e8c,#173c52 60%,#0f2a38);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),0 5px 16px rgba(40,30,10,.3);display:grid;justify-items:center;gap:7px}
+.ic96 img{width:92px;height:92px;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.ic96 b{font:600 15.5px/1 var(--text);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap}
+.ap96 .ed96{margin:-8px auto 13px;font-size:16.5px;color:#4c4632}
+.qr96{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:14px;padding-top:14px;border-top:1.5px solid #dccb9c;text-align:left;font:500 17px/1.25 var(--text);color:#4c4632}.qr96 svg{flex:none;width:122px;height:122px;border-radius:9px;box-shadow:0 0 0 1.5px #dccb9c}.qr96 b{display:block;font:400 20px/1.15 var(--disp);color:#2a2b21;margin-bottom:3px}
 .ap96 h2{margin:0 0 5px}.ap96 .lead{margin:0 auto 16px;max-width:330px;text-wrap:balance}
 .ap96 a.btn{text-decoration:none}
 .sp96{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:8px;text-align:left}
@@ -2457,6 +2471,8 @@ body.p96.l96 .c6 .nh6{margin:0 14px;padding:9px 2px 6px}body.p96.l96 .c6 .nh6 b{
 .fl96{margin-top:12px}
 @media (max-width:389px){#title.t95 .tm4 .r3.t96{gap:6px}#title.t95 .tm4 .r3.t96 .tile{font-size:15.5px;padding:6px 2px}}
 /* a low window: the picture on the left, what to do on the right */
-@media (max-height:520px) and (min-width:560px){.ap96{width:min(680px,94vw);display:grid;grid-template-columns:190px minmax(0,1fr);grid-auto-flow:dense;column-gap:18px;align-items:center;align-content:center}.ap96>*{grid-column:2}.ap96>.ic96,.ap96>h2,.ap96>.lead{grid-column:1}.ap96>.ic96{grid-row:1/3}.ap96>h2{grid-row:3}.ap96>.lead{grid-row:4/6;font-size:16.5px}.ap96 .sp96{margin:0 0 8px;gap:6px;grid-row:1/5}.ap96 .sp96 li{min-height:50px;padding:5px 11px}.ap96 .btn.wide{margin-top:7px;min-height:50px}}
+@media (max-height:640px){.qr96{display:none}}
+@media (max-height:680px) and (max-width:559px){.ic96{padding:8px 14px 7px;margin-bottom:7px}.ic96 img{width:62px;height:62px}.ap96 .lead{margin-bottom:11px}}
+@media (max-height:520px) and (min-width:560px){.ic96 img{width:78px;height:78px}.ap96{width:min(680px,94vw);display:grid;grid-template-columns:190px minmax(0,1fr);grid-auto-flow:dense;column-gap:18px;align-items:center;align-content:center}.ap96>*{grid-column:2}.ap96>.ic96,.ap96>h2,.ap96>.lead{grid-column:1}.ap96>.ic96{grid-row:1/3}.ap96>h2{grid-row:3}.ap96>.lead{grid-row:4/6;font-size:16.5px}.ap96 .sp96{margin:0 0 8px;gap:6px;grid-row:1/5}.ap96 .sp96 li{min-height:50px;padding:5px 11px}.ap96 .btn.wide{margin-top:7px;min-height:50px}}
 #modal .btn.wide+.r3{margin-top:9px}#modal .tile.on96 .pc{color:#3c1d04}
 @media (max-height:520px) and (min-width:560px){#title.t95 .tm4 .r3.t96 .tile{flex-direction:column;gap:2px;min-height:54px;font-size:15px;padding:4px 2px 5px}#title.t95 .tm4 .r3.t96 .tile .pc{font-size:22px}}

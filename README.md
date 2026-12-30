@@ -15,9 +15,9 @@ Build a training camp on Pulau Tekong. It starts with one jetty in 1967 and ends
 ## Good to know
 
 - It runs in a current Chrome, Edge, Safari or Firefox with WebGL 2, on a computer or a phone.
-- **Install** on the start page puts the game on a phone or a PC. What was opened once then also opens without a connection.
+- **Install** on the start page puts the game on a phone or a PC, with an icon to click. What was opened once then also opens without a connection.
 - Your school saves itself in your browser. Under **Saved** you can save it as a file and open it on another phone or PC.
-- On a phone the island fills the screen: missions, questions and companies wait behind the clipboard button.
+- On a phone, a tablet or in a small window the island fills the screen: missions, questions and companies wait behind the clipboard button.
 - To run a copy on your own computer: `python3 -m http.server`, then open http://localhost:8000.
 
 ## Credits

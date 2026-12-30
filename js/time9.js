@@ -78,4 +78,4 @@ A.svload = v => { Save9.ask = 0; Sfx.play('page'); if (!Save9.load(+v)) UI.toast
 A.svdel = v => { Save9.ask = 0; Save9.del(+v); Sfx.play('snip'); A.saves(); };
 A.svback = () => { UI.unmodal(); Main.menu(); };
 /* on a small screen the time bar folds away again after its lesson */
-{ const f = TUT.find(t => t.id === 'ferry'); if (f) { const e0 = f.end; f.end = function () { if (!(innerWidth >= 1000 && innerHeight >= 560)) { Prof.opt.tb = 0; UI.hudH.spd = ''; } return e0 && e0.call(this); }; } }
+{ const f = TUT.find(t => t.id === 'ferry'); if (f) { const e0 = f.end; f.end = function () { if (Ph96.on) { Ph96.tb = 0; UI.hudH.spd = ''; } else if (!(innerWidth >= 1000 && innerHeight >= 560)) { Prof.opt.tb = 0; UI.hudH.spd = ''; } return e0 && e0.call(this); }; } }
