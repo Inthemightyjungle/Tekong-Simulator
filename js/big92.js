@@ -56,7 +56,7 @@ const Warm92 = {
   start(slot) {
     const seen = new Set(), L = S.blds.filter(b => { const k = MOD.key(b); if (seen.has(k) || MOD.cache.has(k)) return false; seen.add(k); return true; }); if (L.length < 70) return; this.on = 1;
     this.done = (async () => {
-      try { UI.modal(`<h2>One moment</h2><p class="lead">${slot === 'demo' ? 'The ferry brings you to a finished island.' : 'Your island is getting ready.'}</p><div class="wm92"><i></i></div>`); const bar = $('.wm92 i'); let t = performance.now();
+      try { UI.modal(`<h2 class="om95">One moment</h2><p class="lead">${slot === 'demo' ? 'The ferry brings you to a finished island.' : 'Your island is getting ready.'}</p><div class="wm92"><i></i></div>`); const bar = $('.wm92 i'); let t = performance.now();
         for (let i = 0; i < L.length; i++) { MOD.of(L[i]); if (performance.now() - t < 40) continue; if (bar) bar.style.width = Math.round((i + 1) / L.length * 100) + '%'; await new Promise(r => setTimeout(r, 8)); t = performance.now(); if (Main.mode !== 'play') break; } } catch (e) { console.warn('warm', e); }
       UI.unmodal(); this.on = 0; Main.last = performance.now();
     })();
@@ -65,9 +65,9 @@ const Warm92 = {
 
 /* ---- a finished island to look at. It has a place of its own; the player's school is not touched ---- */
 const Demo92 = {
-  load() { return window.DEMO92 ? Promise.resolve(window.DEMO92) : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/demo92.js?v=94'; s.onload = () => window.DEMO92 ? ok(window.DEMO92) : no(new Error('empty')); s.onerror = () => no(new Error('not found')); document.head.append(s); }); },
+  load() { return window.DEMO92 ? Promise.resolve(window.DEMO92) : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/demo92.js?v=95'; s.onload = () => window.DEMO92 ? ok(window.DEMO92) : no(new Error('empty')); s.onerror = () => no(new Error('not found')); document.head.append(s); }); },
   async start() {
-    if (this.busy) return; this.busy = 1; UI.modal(`<h2>One moment</h2><p class="lead">The ferry brings you to a finished island.</p>`);
+    if (this.busy) return; this.busy = 1; UI.modal(`<h2 class="om95">One moment</h2><p class="lead">The ferry brings you to a finished island.</p>`);
     try { const t = await this.load(), o = JSON.parse(t); o.at = Date.now(); Main.write('demo', JSON.stringify(o)); await new Promise(r => setTimeout(r, 50)); /* the window is on the screen before the work begins */ Main.enter('demo'); await Warm92.done; this.hello(); } catch (e) { console.warn('demo island', e); UI.unmodal(); UI.modal(`<h2>The island did not load</h2><p class="lead">Try again in a moment.</p><button class="btn sun wide" data-a="unmodal">${pic('check')}Good</button>`); } this.busy = 0;
   },
   /* first the whole island from above with its six schools, then down to the square of the headquarters */

@@ -4,7 +4,7 @@ Build a training camp on Pulau Tekong. It starts with one jetty in 1967 and ends
 
 **Play it here: https://inthemightyjungle.github.io/Tekong-Simulator/**
 
-![The finished island in 2035](cover.jpg)
+![Tekong Simulator: the finished island at night](cover.jpg)
 
 - You are the General. Build bunks, a parade square, ranges and training towns, hire sergeants and officers, and bring every batch to graduation.
 - One camp through the years: buildings, uniforms, events and the newspaper follow the time.
@@ -25,4 +25,4 @@ A fan-made game. It is not made or approved by MINDEF or the SAF. All people and
 
 Coastline traced from OpenStreetMap, © OpenStreetMap contributors.
 
-Version 9.4
+Version 9.5
