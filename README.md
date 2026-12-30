@@ -15,8 +15,9 @@ Build a training camp on Pulau Tekong. It starts with one jetty in 1967 and ends
 ## Good to know
 
 - It runs in a current Chrome, Edge, Safari or Firefox with WebGL 2, on a computer or a phone.
-- Your school saves itself in your browser. It does not move to another device.
-- On a phone, "Add to Home Screen" gives the game its own icon.
+- **Install** on the start page puts the game on a phone or a PC. What was opened once then also opens without a connection.
+- Your school saves itself in your browser. Under **Saved** you can save it as a file and open it on another phone or PC.
+- On a phone the island fills the screen: missions, questions and companies wait behind the clipboard button.
 - To run a copy on your own computer: `python3 -m http.server`, then open http://localhost:8000.
 
 ## Credits
@@ -25,4 +26,4 @@ A fan-made game. It is not made or approved by MINDEF or the SAF. All people and
 
 Coastline traced from OpenStreetMap, © OpenStreetMap contributors.
 
-Version 9.5
+Version 9.6

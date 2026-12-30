@@ -2257,3 +2257,206 @@ body:has(#title.t95:not([hidden])) #np8.on{transform:none}
 @media (min-width:700px) and (max-width:870px){#title.t95 .tm4 .btn{padding-left:14px;padding-right:12px;gap:11px}#title.t95 .tm4 .btn small{font-size:14.4px}}
 @media (min-width:1900px) and (min-height:1000px){#title.t95 .tm4{width:min(1120px,100%);gap:13px}#title.t95 .tm4 .r3{gap:13px}#title.t95 .tm4 .btn{min-height:86px;font-size:34px;gap:18px;padding:10px 26px}#title.t95 .tm4 .btn .pc{font-size:52px}#title.t95 .tm4 .btn .pc:not(.ico){font-size:36px}#title.t95 .tm4 .btn small{font-size:19px}#title.t95 .tm4.new>.sun{font-size:41px}#title.t95 .tm4 .tile{min-height:70px;font-size:26px}#title.t95 .tm4 .tile .pc{font-size:38px}#title.t95 .foot{font-size:18px}#title.t95 .foot .ver7{font-size:18px}}
 @media (prefers-reduced-motion:reduce){#t95.out{transform:none}#load.go .ld95{transform:none}#title.t95 .tm4>*,#title.t95 .foot{transition:none}}
+
+/* css/v96.css */
+/* Version 9.6, phones: the island fills the screen. Everything here hangs on body.p96, so computers and tablets are not touched.
+   The other part of this file is the offer to install the game. */
+body:not(.p96) :is(#d96,#f96,#w96,#bTask,#th96,#adv96,#msg96){display:none!important}
+body.p96{--g96:rgba(14,43,33,.80);--l96:rgba(255,245,218,.30);--s96:0 1px 5px rgba(4,14,9,.35);--h96:32px;--b96:clamp(38px,min(11.1vw,6.1vh),46px);--low96:calc(8px + var(--sab))}
+body.p96.l96{--p96:clamp(300px,46vw,372px);--b96:clamp(38px,11vh,44px);--low96:calc(6px + var(--sab))}
+
+/* ---- one thin line on top ---- */
+body.p96 #hTop{left:calc(6px + var(--sal));right:calc(6px + var(--sar));top:calc(6px + var(--sat));gap:6px;align-items:center;justify-content:flex-start}
+body.p96 #hRight{margin:0 0 0 auto;gap:6px;align-items:center}
+body.p96 #hDate,body.p96 #hMoney,body.p96 #f96,body.p96 #w96,body.p96 #hTop .rb{position:relative;display:flex;align-items:center;height:var(--h96);min-height:0;margin:0;padding:0 10px;gap:5px;border-radius:99px;background:var(--g96);box-shadow:inset 0 0 0 1px var(--l96),var(--s96);overflow:visible;white-space:nowrap}
+body.p96 #hTop [hidden],body.p96 #w96[hidden]{display:none}
+/* the finger may land a little beside it */
+body.p96 #hTop button::before,body.p96 #w96::before{content:"";position:absolute;inset:-9px -3px}
+body.p96 #hDate>:not(#d96):not(.db){display:none}
+body.p96 #d96{display:flex;align-items:center;gap:6px;font:400 18px/1 var(--disp);letter-spacing:.1px}
+body.p96 #d96 b,body.p96 #d96 i{font:inherit;font-style:normal}body.p96 #d96 i{color:#cfe0bf;font-variant-numeric:tabular-nums}
+body.p96 #d96 .pc{font-size:21px;margin:0}
+body.p96 #hDate .db{left:13px;right:13px;bottom:3px;height:2px;border-radius:2px;overflow:hidden;background:rgba(255,255,255,.13)}
+body.p96 #hMoney{font:400 18px/1 var(--disp)}
+body.p96 #hMoney>i,body.p96 #hMoney>i .pc{font-size:20px;margin:0}
+body.p96 #hNext{display:none}
+body.p96 #hMoney.low96 #hNext{display:flex;gap:4px;font:600 15px/1 var(--cond);color:#ffb7a2}body.p96 #hMoney.low96 #hNext i+i{display:none}body.p96 #hMoney.low96 #hNext .pc{font-size:18px}
+body.p96 #hMoney.bad{background:rgba(124,44,28,.88)}
+/* money that comes or goes: the plate itself says it for a moment */
+body.p96 #hPay{inset:0 0 0 auto;min-width:100%;width:max-content;max-width:none;height:100%;padding:0 10px;border-radius:99px;background:#2f6a28;box-shadow:inset 0 0 0 1px rgba(214,240,190,.6);justify-content:center}body.p96 #hPay.ot{background:#8a3420;box-shadow:inset 0 0 0 1px rgba(255,214,196,.6)}body.p96 #hPay span{display:none}body.p96 #hPay b{font:400 18px/1 var(--disp);color:#fff}
+body.p96 #f96{padding:0 10px 0 7px;font:400 18px/1 var(--disp)}body.p96 #f96 b{font:inherit}body.p96 #f96 .pc{font-size:22px;margin:0}
+body.p96 #f96.bad,body.p96 #w96{background:rgba(124,44,28,.88);box-shadow:inset 0 0 0 1px rgba(255,214,196,.5),var(--s96)}
+body.p96 #hTop .rb{width:var(--h96);padding:0;justify-content:center;font-size:19px}body.p96 #hTop .rb .pc{font-size:19px;margin:0}body.p96 #hTop #bWide .pc{font-size:23px}
+body.p96 #hTop .rb.on{background:linear-gradient(var(--or1),var(--or2))}
+body.p96 #d96 u{text-decoration:none}
+body.p96 #hTop:not([data-t="0"]) #d96 i,body.p96 #hTop:not([data-t="0"],[data-t="1"]) #d96 .pc,body.p96 #hTop:not([data-t="0"],[data-t="1"],[data-t="2"]) #d96 u,body.p96 #hTop:is([data-t="4"],[data-t="5"]) #bWide,body.p96 #hTop[data-t="5"] #f96{display:none}
+@media (max-width:345px){body.p96 #hTop,body.p96 #hRight{gap:4px}body.p96 #placebar .big{padding:4px 13px;font-size:20px;gap:6px}body.p96 #placebar .rb{width:44px;height:44px}}
+
+/* ---- short messages under it ---- */
+body.p96 #msg96{grid-template-columns:minmax(0,1fr);transition:margin .16s;position:absolute;left:calc(6px + var(--sal));right:calc(6px + var(--sar));top:calc(12px + var(--h96) + var(--sat));display:grid;gap:6px;justify-items:center;pointer-events:none}
+body.p96 #msg96>button,body.p96 #msg96>#lesson,body.p96 #msg96>#guide,body.p96 #msg96>#card{pointer-events:auto}
+body.p96.ha96 #msg96{margin-top:60px}
+body.p96 #w96{justify-self:start;padding:0 9px 0 7px}body.p96 #w96 .pc{font-size:21px;margin:0}
+body.p96 #lesson,body.p96 #guide,body.p96 #card{width:auto;max-width:min(100%,370px);min-height:0;margin:0;padding:0;border-radius:20px;background:rgba(247,239,218,.95);box-shadow:0 0 0 1.5px rgba(122,104,58,.8),var(--s96);animation:pop .2s}
+body.p96 #lesson[hidden],body.p96 #guide[hidden],body.p96 #card[hidden]{display:none}
+body.p96 #lesson .ls{display:flex;gap:8px;padding:3px 13px 3px 3px;align-items:center}
+body.p96 #lesson .av,body.p96 #guide .av{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 4%;flex:none}
+body.p96 #lesson .ls>span{gap:0}body.p96 #lesson b{font:400 19px/1.05 var(--disp)}body.p96 #lesson small{display:none;font:600 16px/1.25 var(--text);padding:2px 0 1px}body.p96 #lesson .stp{display:none}
+body.p96 #lesson.big96 .ls{align-items:flex-start;padding:6px 14px 8px 6px}body.p96 #lesson.big96 small{display:block}body.p96 #lesson.big96 b{padding-top:2px}
+body.p96 #guide{display:flex;gap:0;align-items:center}body.p96 #guide .av{margin:3px 0 3px 3px}
+body.p96 .gt96{display:flex;align-items:center;gap:8px;min-height:38px;padding:4px 4px 4px 9px;text-align:left;font:600 16.5px/1.12 var(--text);color:#2a2b21}body.p96 .gt96 .pc{font-size:15px;color:#b8620e;margin:0;flex:none}
+body.p96 #guide .x{width:34px;height:38px;font-size:13px;margin:0;color:#7a7050}
+body.p96 #card{display:flex;gap:9px;align-items:center;padding:4px 2px 4px 11px}body.p96 #card b{font-size:18px}body.p96 #card small{font-size:15px}body.p96 #card .x{width:34px;height:36px;font-size:13px;margin:0}body.p96 #card>.pc{font-size:26px}body.p96 #card .pf.av,body.p96 #card .av{width:34px;height:34px;border-radius:50%}
+body.p96 #toasts{max-width:100%;gap:5px;justify-items:center}body.p96 #toasts>:not(:last-child){display:none}
+body.p96 .toast{white-space:normal;padding:4px 14px 5px 8px;gap:7px;border-radius:18px;font:600 16px/1.15 var(--text);background:var(--g96);box-shadow:inset 0 0 0 1px var(--l96),var(--s96);max-width:100%;min-height:32px}body.p96 .toast .pc{font-size:22px;margin:0}body.p96 .toast .tf .pf{width:26px;height:26px}
+body.p96 .toast.bad{background:rgba(124,44,28,.92);box-shadow:var(--s96)}body.p96 .toast.good{background:rgba(47,96,34,.92);box-shadow:var(--s96)}
+body.p96 #eve,body.p96 #side,body.p96 #np8{display:none!important}
+
+/* ---- round buttons at the bottom, in the middle ---- */
+body.p96 #bar{bottom:var(--low96);gap:6px}
+body.p96 #dock{display:flex;width:auto;max-width:none;padding:0;gap:clamp(4px,1.7vw,8px);align-items:center;justify-content:center;background:none;box-shadow:none;border-radius:0}
+body.p96 #dock button{flex:none;width:var(--b96);height:var(--b96);min-width:0;margin:0;padding:0;gap:0;border-radius:50%;background:rgba(27,66,51,.86);box-shadow:inset 0 0 0 1px var(--l96),var(--s96);display:grid;place-items:center;align-content:center;order:1;font-size:15px}
+body.p96 #dock button::before{content:"";position:absolute;inset:-8px -4px}
+body.p96 #dock button span{display:none}
+body.p96 #dock button .pc,body.p96 #dock button .pc:not(.ico){font-size:calc(var(--b96)*.68);margin:0}
+body.p96 #dock #bRoad{order:0}body.p96 #dock #bHq,body.p96 #dock #bCoy{order:-1}
+body.p96 #dock #bBuild{flex:none;width:calc(var(--b96)*1.24);height:calc(var(--b96)*1.24);border-radius:50%;background:linear-gradient(var(--or1),var(--or2));box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 2px 8px rgba(4,14,9,.42)}
+body.p96 #dock #bBuild .pc{font-size:calc(var(--b96)*.86)}
+body.p96 #dock #bBuild:active{transform:scale(.95);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+body.p96 #dock button.on{background:rgba(214,138,38,.92);border-radius:50%}
+body.p96 #dock #bSpeed span{display:block;font:400 15px/1 var(--disp);letter-spacing:0;margin-top:1px}body.p96 #dock #bSpeed .pc{font-size:17px}
+body.p96 #dock button .dot{right:0;top:0;width:12px;height:12px}
+body.p96 #dock #bTask{display:grid;position:relative}
+#n96{position:absolute;right:-3px;top:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e8492c;color:#fff;font:400 14px/19px var(--disp);text-align:center;box-shadow:0 0 0 1.5px #fff8e6}#n96[hidden]{display:none}
+#bTask.hey{animation:hey96 .7s}@keyframes hey96{30%{transform:scale(1.22)}60%{transform:scale(.95)}}
+/* in the first lessons only what is known already */
+body.p96 #dock[data-l="l1"] #bCoy,body.p96 #dock[data-l^="l"] #bHq,body.p96 #dock[data-l^="l"] #bPeople,body.p96 #dock[data-l^="l"] #bTask,body.p96 #dock[data-l^="l"] #bSpeed{display:none}
+/* the time buttons: one thin panel, gone after a press */
+body.p96 #spd{width:min(400px,calc(100vw - 12px));margin:0 0 4px;padding:4px;gap:4px;border-radius:18px;background:rgba(14,43,33,.90);box-shadow:inset 0 0 0 1px var(--l96),var(--s96)}
+body.p96 #spd button{min-height:38px;min-width:38px;padding:0 6px;font-size:18px;border-radius:13px}body.p96 #spd .tj9 button{min-height:44px;font-size:16px;gap:1px}body.p96 #spd button small{font-size:13.5px}
+/* somebody you follow */
+body.p96 #fcard{margin:0 0 2px;padding:2px 2px 2px 3px;gap:2px;border-radius:24px;background:var(--g96);box-shadow:inset 0 0 0 1px var(--l96),var(--s96)}body.p96 .fb{gap:8px}body.p96 .fb .pf{width:38px;height:38px;border-radius:50%}body.p96 .fb b{font-size:18px}body.p96 .fb small{font-size:14.5px}body.p96 .fb small .pc{font-size:17px}body.p96 .fb .f3{display:none}body.p96 .fb span{gap:1px}body.p96 #fcard .x{width:36px;height:40px;background:none;font-size:14px}body.p96 .fb .gr{transform:scale(.8);margin:0 -4px}
+
+/* ---- the list of everything that waits ---- */
+body.p96 #left{display:none;position:fixed;z-index:3;left:calc(6px + var(--sal));right:calc(6px + var(--sar));top:auto;bottom:calc(var(--low96) + var(--b96)*1.24 + 8px);width:auto;max-width:420px;margin:0 auto;max-height:min(58dvh,540px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;gap:7px;padding:0 8px 10px;border-radius:20px;background:rgba(14,43,33,.95);box-shadow:inset 0 0 0 1px var(--l96),0 6px 26px rgba(4,14,9,.5);pointer-events:auto;animation:pop .16s}
+body.p96 #left::-webkit-scrollbar{display:none}
+body.p96.td96 #left{display:grid;align-content:start;grid-auto-rows:max-content}
+body.p96 #th96{order:-3;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -8px;padding:4px 4px 2px 16px;background:rgba(14,43,33,.98);border-radius:20px 20px 0 0;color:#ffd98a;font:400 23px/1 var(--disp)}#th96 b{font:inherit}body.p96 #th96 .x{width:44px;height:40px;font-size:15px;color:#fff5da;background:none;box-shadow:none}
+body.p96 #left .plate{background:rgba(255,255,255,.07);box-shadow:none;border-radius:14px}body.p96 #left .plate[hidden]{display:none}
+body.p96 #adv96{display:grid;gap:5px;order:0}body.p96 #adv96[hidden]{display:none}.ah96{font:400 17px/1 var(--disp);color:#cfe0bf;padding:1px 6px}
+.ar96{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 12px 5px 9px;border-radius:14px;background:rgba(247,239,218,.94);color:#2a2b21;text-align:left;font:600 17px/1.15 var(--text)}.ar96 span{flex:1}.ar96>.pc:first-child{font-size:28px;margin:0}.ar96>.pc:last-child{font-size:14px;color:#b8620e}.ar96.no{box-shadow:inset 4px 0 0 #d2502f}
+body.p96 #hNeed{order:-1}body.p96 #hAsk{order:-2;overflow-x:auto;gap:7px;padding:5px 7px}body.p96 #hAsk button{width:44px;height:44px;border-radius:50%}body.p96 #hAsk button~span,body.p96 #hAsk button:nth-of-type(n+2)~span{display:block;font:600 16.5px/1.15 var(--text);color:#fff5da;padding:0 6px}body.p96 #hAsk9{order:-2}body.p96 #hMis{order:2}body.p96 #hFer{order:3}body.p96 #hCls{order:4}
+body.p96 #hNeed{min-height:44px;background:rgba(150,54,34,.75)!important}
+body.p96 .mh .fo{display:none}body.p96 .mh{pointer-events:none;min-height:32px}body.p96 .mr1{min-height:42px}body.p96 #left #hFer{min-height:42px;padding:4px 10px}body.p96 #left #hFer>.pc{font-size:27px}
+body.p96 #hCls{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:none!important;overflow:visible;mask:none;-webkit-mask:none}
+body.p96 #hCls .cc{min-height:44px;padding:6px 8px 6px 12px;background:rgba(255,255,255,.07);box-shadow:inset 4px 0 0 var(--c);border-radius:12px}
+body.p96.l96 #left{right:auto;width:min(390px,56vw);max-width:none;margin:0;max-height:none;top:calc(12px + var(--h96) + var(--sat));bottom:calc(var(--low96) + var(--b96)*1.24 + 6px)}
+
+/* ---- a moving finger: the controls step aside ---- */
+body.p96 #hTop,body.p96 #bar,body.p96 #msg96{transition:opacity .16s}
+body.p96.mv96 #hTop,body.p96.mv96 #bar,body.p96.mv96 #msg96{opacity:0;pointer-events:none}body.p96.mv96 #hud *{pointer-events:none!important}
+
+/* ---- names over the houses: only the sign and the number ---- */
+body.p96 .lb.bn{min-height:0;height:23px;padding:0 7px 0 3px;gap:3px;border-radius:12px;font-size:14px;background:rgba(14,43,33,.74);box-shadow:none}body.p96 .lb.bn .pc{font-size:18px}body.p96 .lb.bn b{display:none}body.p96 .lb.bn .cb8{font-size:12.5px;padding:2px 5px 1px;margin:0;border-radius:7px}body.p96 .lb.bn .bk8{margin:0 0 0 2px;font-size:12.5px}body.p96 .lb.bn em{font-size:13px}body.p96 .lb.bn.no{background:rgba(150,54,34,.9);box-shadow:none}
+body.p96 .lb.cy{font-size:15px;padding:3px 9px 6px;min-height:0;border-radius:8px;background:rgba(14,43,33,.78);box-shadow:inset 0 -3px 0 var(--c)}
+body.p96 .lb.act{font-size:14.5px;min-height:22px;padding:1px 7px 1px 3px}body.p96 .lb.act .pc{font-size:17px}
+
+/* ---- the menu of a building: a low strip instead of the buttons ---- */
+body.p96 #pop{left:calc(6px + var(--sal));right:calc(6px + var(--sar));top:auto;bottom:var(--low96);width:auto;min-width:0;max-width:460px;margin:0 auto;padding:0 7px 8px;border-radius:18px;transform:none!important;box-shadow:0 0 0 1.5px rgba(122,104,58,.85),0 4px 18px rgba(4,14,9,.42);background:rgba(247,239,218,.97)}
+body.p96 #pop .pa,body.p96 #pop .pst{display:none}
+body.p96 #pop .pt{margin:0 -7px 7px;padding:6px 13px 6px;border-radius:18px 18px 0 0}body.p96 #pop .pt b{font-size:20px}body.p96 #pop .pt b small{font-size:15.5px}body.p96 #pop .pt span{font-size:16px}body.p96 #pop .pt em{font-size:18px}
+body.p96 #pop .pw{margin:0 0 7px;padding:4px 9px;font-size:15.5px;border-radius:10px}body.p96 #pop .pw .pc{font-size:21px}
+body.p96 #pop .pb{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:3px;touch-action:pan-x}body.p96 #pop .pb::-webkit-scrollbar{display:none}
+body.p96 #pop .pb button{flex:1 0 66px;min-height:56px;padding:3px 4px 4px;gap:1px;border-radius:12px;font-size:16px;box-shadow:inset 0 0 0 1.5px #dccb9c}body.p96 #pop .pb .pc{font-size:25px;margin:0}body.p96 #pop .pb .pc:not(.ico){font-size:20px}body.p96 #pop .pb small{font-size:13.5px}
+body.p96.pop96 #bar,body.p96.pop96 #msg96{visibility:hidden}
+
+/* ---- panels: low, so the island stays in sight ---- */
+body.p96.sheeton #bar,body.p96.sheeton #msg96{visibility:hidden}body.p96.sheeton #msg96 #toasts{visibility:visible}
+body.p96.sheeton #hTop{right:calc(6px + var(--sar))}body.p96.sheeton #hRight{margin-right:0}
+body.p96 #sheet{left:calc(5px + var(--sal));right:calc(5px + var(--sar));bottom:calc(5px + var(--sab));top:auto;width:auto;max-width:520px;margin:0 auto;transform:none;max-height:min(54dvh,520px);border-radius:20px;box-shadow:0 0 0 1.5px rgba(122,104,58,.9),0 -4px 26px rgba(4,14,9,.4);animation:up96 .18s ease-out}
+@keyframes up96{from{transform:translateY(30px);opacity:.3}}
+body.p96 #sheet .hd{min-height:46px;padding:3px 5px 4px 12px;gap:8px;touch-action:none}body.p96 #sheet .hd h2{font-size:23px}body.p96 #sheet .hd h2.lg7{font-size:19px;line-height:1.04}body.p96 #sheet .hd h2 small{font-size:16px}body.p96 #sheet .hd>.pc{font-size:31px;margin:0}body.p96 #sheet .hd>.pc:not(.ico){font-size:23px}body.p96 #sheet .hd .x{width:40px;height:38px;font-size:15px;box-shadow:none;border-radius:12px;flex:none}body.p96 #sheet .hd .lvb{font-size:16px}
+body.p96 #sheet .tabs{padding:6px 7px 0;gap:5px}body.p96 #sheet .tabs button{min-height:38px}
+body.p96 #sheet .bdv{padding:9px 10px 14px}
+body.p96 .bdv h3{margin:14px 0 7px;font-size:21px}
+body.p96 #sheet .lsn{padding:3px 10px 3px 5px;gap:8px}body.p96 #sheet .lsn .av{width:30px;height:30px;border-radius:50%}body.p96 #sheet .lsn b{font-size:18px}
+body.p96:not(.l96) #sheet .hd{position:relative}body.p96:not(.l96) #sheet .hd::before{content:"";position:absolute;left:50%;top:4px;width:38px;height:3.5px;margin-left:-19px;border-radius:2px;background:rgba(255,245,218,.5)}
+body.p96:not(.l96) #sheet.tall96{max-height:calc(100dvh - 60px - var(--sat) - var(--sab))!important}
+.gs96{display:flex;gap:3px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18)}.gs96 button{min-height:32px;padding:3px 9px;border-radius:9px;font:400 16px/1 var(--disp);color:#fff5da}.gs96 .on{background:rgba(255,245,218,.94);color:#7a3608}
+/* the build menu is a shelf: one row of kinds, one row of houses */
+body.p96:not(.l96) #sheet.build .bdv{padding:7px 0 9px;overflow:auto hidden;overflow:hidden auto}
+body.p96 #sheet .cats{display:flex;gap:4px;margin:0 7px 7px;grid-template-columns:none}
+body.p96 #sheet .cats button{flex:1 1 0;min-width:0;min-height:42px;height:42px;padding:0;border-radius:12px;gap:0}body.p96 #sheet .cats button span{display:none}body.p96 #sheet .cats .pc{font-size:29px}body.p96 #sheet .cats .on{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+body.p96:not(.l96) #sheet.build .grid{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:1px 8px 4px;scroll-snap-type:x proximity;scroll-padding:8px;touch-action:pan-x pan-y}body.p96 #sheet.build .grid::-webkit-scrollbar{display:none}
+body.p96:not(.l96) #sheet.build .grid .cd{flex:0 0 102px;scroll-snap-align:start;padding-bottom:5px;border-radius:13px;box-shadow:inset 0 0 0 1.5px #dccb9c}
+body.p96 #sheet.build .cd .ph,body.p96 #sheet.build .cd .bigi{height:62px}body.p96 #sheet.build .cd .nm{font-size:16.5px;min-height:30px;padding:2px 4px 0}body.p96 #sheet.build .cd .gvs{display:none}body.p96 #sheet.build .cd .pl{margin-top:2px;gap:6px;flex-wrap:nowrap}body.p96 #sheet.build .cd .pl .pr{font-size:18px}body.p96 #sheet.build .cd .pl small{font-size:15px}body.p96 #sheet.build .cd .pl .pc{font-size:17px}
+body.p96:not(.l96) #sheet.build h3{margin:8px 10px 5px;font-size:18px}body.p96:not(.l96) #sheet.build .ltr,body.p96:not(.l96) #sheet.build .tools,body.p96:not(.l96) #sheet.build .bp8l{margin-left:8px;margin-right:8px}
+body.p96:not(.l96) #sheet.build{max-height:min(40dvh,296px)}
+body.p96:not(.l96) #sheet.build .tools.rd{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:1px 0 4px;margin:0;scroll-padding:8px;touch-action:pan-x pan-y}body.p96:not(.l96) #sheet.build .tools.rd::before,body.p96:not(.l96) #sheet.build .tools.rd::after{content:"";flex:0 0 1px}body.p96:not(.l96) #sheet.build .tools.rd button{flex:0 0 98px;min-height:92px;padding:5px 4px;font-size:16.5px;border-radius:13px;box-shadow:inset 0 0 0 1.5px #dccb9c}
+body.p96 #sheet .hb1{min-height:36px;padding:3px 11px;font-size:17px}
+/* sideways: a slim panel on the right */
+body.p96.l96 #sheet{left:auto;top:calc(5px + var(--sat));width:var(--p96);max-width:none;max-height:none;margin:0;animation-name:in96}
+@keyframes in96{from{transform:translateX(30px);opacity:.3}}
+body.p96.l96.sheeton #hTop{right:calc(var(--p96) + 12px + var(--sar))}
+
+/* ---- placing a house, drawing a road ---- */
+body.p96 #placebar{left:calc(6px + var(--sal));right:calc(6px + var(--sar));bottom:var(--low96);gap:6px}
+body.p96 #placebar .msg{padding:4px 13px 5px;border-radius:17px;gap:2px 12px;max-width:100%;background:var(--g96);box-shadow:inset 0 0 0 1px var(--l96),var(--s96);display:flex;flex-flow:row wrap;justify-content:center;align-items:center;justify-items:unset;min-height:0;width:auto;text-align:left}
+body.p96.les96 #placebar .msg:not(.no):has(>.pc){display:none}
+body.p96 #placebar .msg.no{background:rgba(124,44,28,.92)}
+body.p96 #placebar .msg b{font-size:17px}body.p96 #placebar .msg>b{display:none}body.p96 #placebar .msg span{font-size:15px;line-height:1.15}body.p96 #placebar .msg .pc{font-size:20px}body.p96 #placebar .msg>span:nth-of-type(n+3){display:none}
+body.p96 #placebar .rb{width:48px;height:48px;border-radius:50%;font-size:22px;background:var(--g96);box-shadow:inset 0 0 0 1px var(--l96),var(--s96)}
+body.p96 #placebar .big{min-height:48px;padding:4px 20px;font-size:22px;border-radius:24px}
+body.p96 #placebar .msg>.pc{font-size:17px;flex:none}body.p96 #placebar .msg:has(>.pc+span:last-child){flex-wrap:nowrap;gap:8px}
+body.p96 .rtools{order:0;padding:3px;gap:2px;border-radius:17px;background:var(--g96);box-shadow:inset 0 0 0 1px var(--l96),var(--s96)}body.p96 .rtools button{height:50px;min-width:50px;width:auto;padding:2px 5px;border-radius:14px;font-size:24px;gap:0}body.p96 .rtools small{font-size:14px}body.p96 .rtools small .pr{font-size:13.5px;gap:2px}body.p96 .rtools .pc{margin:0}
+body.p96 .rtools:has(>button:only-child){display:none}
+body.p96 #placebar .ln8{order:2;margin:0;padding:3px;gap:2px;border-radius:24px;background:var(--g96);box-shadow:inset 0 0 0 1px var(--l96),var(--s96)}body.p96 #placebar .ln8 b{display:none}body.p96 #placebar .ln8 button{width:34px;height:38px;min-width:0;min-height:0;border-radius:19px;padding:0}
+body.p96 #placebar .rgo{order:3;width:auto;flex:0 1 auto;display:flex;gap:6px;margin:0}
+body.p96 #placebar .rgo .btn,body.p96 #placebar>.btn:not(.big){min-height:44px;height:44px;margin:0;padding:0 16px;font-size:19px;border-radius:22px;width:auto;flex:0 1 auto;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4),var(--s96)}body.p96 #placebar .rgo .btn.paper[data-a="rundo"]{width:44px;padding:0;flex:none}body.p96 #placebar .rgo .btn .pc{font-size:23px;margin:0}body.p96 #placebar .rgo .btn .pc:not(.ico){font-size:18px}
+
+/* ---- people who speak: a smaller picture, a lower box ---- */
+body.p96 #talk{padding:0 6px var(--low96);background:linear-gradient(transparent 62%,rgba(8,20,14,.42))}
+body.p96:not(.l96) #talk .stg{height:min(20dvh,158px)}body.p96.l96 #talk .stg{height:min(34dvh,150px)}
+body.p96 #talk .box{padding:19px 15px 12px;border-radius:18px;min-height:0;margin-top:-4px;box-shadow:0 0 0 1.5px rgba(122,104,58,.9),0 4px 20px rgba(4,14,9,.45)}
+body.p96 #talk .nm{top:-14px;left:12px;padding:4px 12px 5px;font-size:19px;border-radius:11px}body.p96 #talk .nm small{font-size:14.5px;margin-left:7px}
+body.p96 #talk p{font-size:17.5px;line-height:1.28;padding-right:16px}body.p96 #talk .nx{right:12px;bottom:9px;font-size:18px}
+body.p96 #talk .pics{font-size:16.5px;margin-top:7px;gap:4px 12px}
+body.p96 #talk .ch{gap:6px;margin-top:9px}body.p96 #talk .ch .btn{min-height:44px;font-size:18px;padding:5px 9px 5px 13px;border-radius:13px}body.p96 #talk .ch .fx{font-size:15.5px;gap:4px 9px}
+body.p96:not(.l96) #talk .art{bottom:10px;border-radius:12px;box-shadow:0 0 0 2.5px #fff8e6,0 4px 16px rgba(4,14,9,.5)}body.p96 #talk .art b{left:6px;bottom:6px;font-size:15.5px;padding:3px 8px}
+body.p96 .por.rec .pf{width:min(30vw,116px);border-radius:14px;box-shadow:0 0 0 2.5px #fff8e6,0 6px 18px rgba(0,0,0,.45)}
+body.p96 #talk.mini{justify-content:flex-start;padding:calc(12px + var(--h96) + var(--sat)) 6px 0}body.p96 #talk.mini .box{grid-template-columns:34px 1fr;gap:9px;padding:4px 14px 5px 4px;border-radius:20px;max-width:370px}body.p96 #talk.mini .av{width:34px;height:34px;border-radius:50%}body.p96 #talk.mini p{font-size:16.5px;padding:0}
+
+/* ---- events: a flatter picture, at the bottom, so the place stays in sight ---- */
+body.p96:not(.l96) #inc{top:auto;bottom:calc(5px + var(--sab));transform:translateX(-50%);width:min(500px,calc(100vw - 10px));max-height:calc(100dvh - 56px - var(--sat) - var(--sab));padding:0 0 10px;border-radius:20px;box-shadow:0 0 0 1.5px rgba(122,104,58,.9),0 -4px 26px rgba(4,14,9,.42)}
+body.p96:not(.l96) #inc .ip7{aspect-ratio:auto;height:min(24dvh,190px)}
+body.p96 #inc .ib{padding:8px 11px 0;gap:6px}body.p96 #inc .ib .btn{min-height:46px;font-size:19px;padding:5px 12px;border-radius:14px;margin:0}
+
+
+body.p96 #dock #bSpeed.pz96 span{display:none}body.p96 #dock #bSpeed.pz96 .pc{font-size:22px}
+/* sideways: an event is a panel on the right, a big card has its picture on the left and what to choose beside it */
+body.p96.l96 #inc{display:flex;flex-direction:column;left:auto;right:calc(5px + var(--sar));top:calc(5px + var(--sat));bottom:calc(5px + var(--sab));transform:none;width:min(440px,56vw);max-height:none;padding:0 0 9px;overflow:hidden auto;box-shadow:0 0 0 1.5px rgba(122,104,58,.9),0 4px 26px rgba(4,14,9,.42)}body.p96.l96 #inc[hidden]{display:none}
+body.p96.l96 #inc .ip7{flex:none;height:37dvh;min-height:0;aspect-ratio:auto;border-radius:20px 20px 0 0}body.p96.l96 #inc .it7{padding:8px 13px 4px}body.p96.l96 #inc .it7 h2{font-size:26px;margin:4px 0}body.p96.l96 #inc .it7 p{font-size:16.5px;line-height:1.28}body.p96.l96 #inc .ik7{font-size:17px;padding:3px 11px 4px 7px}body.p96.l96 #inc .ik7 .pc{font-size:21px}body.p96.l96 #inc .ib{margin-top:auto;padding:6px 9px 0;align-self:stretch}body.p96.l96 #inc .ib .btn{min-height:44px;font-size:17.5px;padding:4px 10px}
+body.p96.l96 .pan.wide6{width:min(880px,100%);padding:0;max-height:calc(100dvh - 14px - var(--sat) - var(--sab))}body.p96.l96 #modal:has(.c6){padding:calc(7px + var(--sat)) calc(7px + var(--sar)) calc(7px + var(--sab)) calc(7px + var(--sal))}
+body.p96.l96 .c6{grid-template-columns:43% minmax(0,1fr);align-content:start;margin:0;padding:0 0 10px}body.p96.l96 .c6>*{grid-column:2}
+body.p96.l96 .c6>:is(.ip7,.cf6,.cn6,.wh6){grid-column:1;grid-row:1/span 7;position:sticky;top:0;height:calc(100dvh - 14px - var(--sat) - var(--sab));margin:0 0 -10px;aspect-ratio:auto;border-radius:19px 0 0 19px;align-content:center}body.p96.l96 .c6>.cf6{align-content:end}
+body.p96.l96 .c6 .nh6{margin:0 14px;padding:9px 2px 6px}body.p96.l96 .c6 .nh6 b{font-size:21px}body.p96.l96 .c6 .ct6{padding:9px 14px 0}body.p96.l96 .c6 .ct6 h2{font-size:27px}body.p96.l96 .c6 .cs6{font-size:16.5px;margin-top:3px}body.p96.l96 .c6 .ct6 p{font-size:16.5px;line-height:1.3;margin-top:6px}body.p96.l96 .c6 .co6{padding:9px 12px 4px;gap:8px}body.p96.l96 .c6 .opt6{min-height:44px;padding:5px 12px 7px;border-radius:13px}body.p96.l96 .c6 .opt6 b{font-size:19px}body.p96.l96 .c6 .cx6{padding:7px 14px 0;font-size:14.5px}body.p96.l96 .c6 .dm6{margin-top:8px;padding:6px 10px}
+
+/* ---------- the offer to install, and a school as a file ---------- */
+.ap96{width:min(430px,94vw);text-align:center}
+.ic96{width:108px;height:108px;margin:4px auto 12px;border-radius:25px;overflow:hidden;background:radial-gradient(circle at 50% 28%,#ffe3a0,#e09a34 78%);box-shadow:0 0 0 3px #fff8e6,0 6px 18px rgba(60,40,10,.38)}
+.ic96 img{width:100%;height:100%;object-fit:cover;object-position:50% 3%;display:block}
+.ap96 h2{margin:0 0 5px}.ap96 .lead{margin:0 auto 16px;max-width:330px;text-wrap:balance}
+.ap96 a.btn{text-decoration:none}
+.sp96{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:8px;text-align:left}
+.sp96 li{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 13px 8px 11px;border-radius:14px;background:#fffdf6;box-shadow:inset 0 0 0 1.5px #dccb9c;font:500 18.5px/1.2 var(--text);color:#2a2b21}
+.sp96 em{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(var(--or1),var(--or2));color:#4a2405;font:400 17px/28px var(--disp);text-align:center}
+.sp96 .pc{flex:none;font-size:31px;color:#1f5a45;margin:0}.sp96 b{font-weight:700}.sp96 small{display:block;margin-top:2px;font:500 15px/1.2 var(--text);color:#6b6450}
+.wt96{margin:10px 0 14px;display:grid;gap:7px;justify-items:center}.wt96 i{width:100%;height:6px;border-radius:3px;background:linear-gradient(90deg,#e4d8b4 0 35%,#e89a2c 50%,#e4d8b4 65% 100%) 0 0/220% 100%;animation:wt96 1.5s linear infinite}@keyframes wt96{from{background-position:110% 0}to{background-position:-110% 0}}.wt96 small{font:500 15px/1.2 var(--text);color:#6b6450}
+#title .tm4 .r3.t96{grid-template-columns:repeat(5,minmax(0,1fr))}
+#modal .r96{margin-top:8px}.tile.on96{background:linear-gradient(var(--or1),var(--or2));color:#3c1d04}
+.fl96{margin-top:12px}
+@media (max-width:389px){#title.t95 .tm4 .r3.t96{gap:6px}#title.t95 .tm4 .r3.t96 .tile{font-size:15.5px;padding:6px 2px}}
+/* a low window: the picture on the left, what to do on the right */
+@media (max-height:520px) and (min-width:560px){.ap96{width:min(680px,94vw);display:grid;grid-template-columns:190px minmax(0,1fr);grid-auto-flow:dense;column-gap:18px;align-items:center;align-content:center}.ap96>*{grid-column:2}.ap96>.ic96,.ap96>h2,.ap96>.lead{grid-column:1}.ap96>.ic96{grid-row:1/3}.ap96>h2{grid-row:3}.ap96>.lead{grid-row:4/6;font-size:16.5px}.ap96 .sp96{margin:0 0 8px;gap:6px;grid-row:1/5}.ap96 .sp96 li{min-height:50px;padding:5px 11px}.ap96 .btn.wide{margin-top:7px;min-height:50px}}
+#modal .btn.wide+.r3{margin-top:9px}#modal .tile.on96 .pc{color:#3c1d04}
+@media (max-height:520px) and (min-width:560px){#title.t95 .tm4 .r3.t96 .tile{flex-direction:column;gap:2px;min-height:54px;font-size:15px;padding:4px 2px 5px}#title.t95 .tm4 .r3.t96 .tile .pc{font-size:22px}}

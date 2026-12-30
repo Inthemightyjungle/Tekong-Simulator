@@ -10,6 +10,12 @@
   "fullscreen",
   "standalone"
  ],
+ "launch_handler": {
+  "client_mode": [
+   "focus-existing",
+   "auto"
+  ]
+ },
  "background_color": "#04102c",
  "theme_color": "#0f1511",
  "categories": [
@@ -32,6 +38,36 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "shot-phone-1.jpg",
+   "sizes": "1030x1950",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "The finished island on a phone"
+  },
+  {
+   "src": "shot-phone-2.jpg",
+   "sizes": "1030x1950",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Your first camp, 1967"
+  },
+  {
+   "src": "shot-wide-1.jpg",
+   "sizes": "1920x1080",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "The finished island, 2035"
+  },
+  {
+   "src": "shot-wide-2.jpg",
+   "sizes": "1920x1080",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "The start page"
   }
  ]
 }
