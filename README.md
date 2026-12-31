@@ -26,4 +26,4 @@ A fan-made game. It is not made or approved by MINDEF or the SAF. All people and
 
 Coastline traced from OpenStreetMap, © OpenStreetMap contributors.
 
-Version 9.6
+Version 9.6.1
